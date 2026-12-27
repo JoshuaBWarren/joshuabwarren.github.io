@@ -1,387 +1,498 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="" />
-        <meta name="author" content="" />
-        <title>My Projects Portfolio</title>
-        <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
-        <!-- Font Awesome icons (free version)-->
-        <script src="https://use.fontawesome.com/releases/v5.13.0/js/all.js" crossorigin="anonymous"></script>
-        <!-- RUM (Real User Metrics) script to measure and track the performance of the site-->
-        <script>
-            'undefined'=== typeof _trfq || (window._trfq = []);'undefined'=== typeof _trfd &&
-                (window._trfd=[]),_trfd.push(
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Leathercraft | Joshua Warren</title>
+  <link rel="stylesheet" href="style.css" />
 
-                {'tccl.baseHost':'$BASEHOST'}),_trfd.push(
+  <!-- Page-specific CSS (kept small + matches your theme) -->
+  <style>
+    /* Page wrapper */
+    .page {
+      margin-top: 14px;
+    }
 
-                {'ap':'$AP'},{'server':'$HOSTNAME'},{'id':'$ID'})
-            // Monitoring performance to make your website faster. If you want to opt-out, please contact web hosting support.
-        </script>
-        <script src='https://img1.wsimg.com/tcc/tcc_l.combined.1.0.6.min.js'></script>
-        <!-- Google fonts-->
-        <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
-        <link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
-        <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css" />
-        <!-- Core theme CSS (includes Bootstrap)-->
-        <link href="css/styles.css" rel="stylesheet" />
-    </head>
-    <body id="page-top">
-        <div id="Page1">
+    /* Mini terminal header for the page */
+    .page-terminal {
+      border: 1px solid var(--line);
+      background: rgba(7,17,32,.72);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0,0,0,.45);
+    }
+    .page-terminal .bar {
+      display:flex; align-items:center; gap:8px;
+      padding:10px 12px;
+      border-bottom:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+    }
+    .page-terminal .dot{width:10px;height:10px;border-radius:999px;background: rgba(255,255,255,.22)}
+    .page-terminal .bar-title{
+      margin-left:8px; color:var(--muted); font-size:12px;
+      letter-spacing:.08em; text-transform:uppercase;
+    }
+    .page-terminal .body { padding: 18px 18px 22px; }
 
-        <!-- ============================================================================================== Find Me Nav ================================================================================================== -->
-        <div class="findme" style="float: right;" >
-            <br>
-            <div class="text-xl-right">
-                <a class="btn btn-dark btn-social mx-1" href="https://github.com/JoshuaBWarren" target="_blank">
-                    <i class="fab fa-github fa-lg"></i></a>
-                <a class="btn btn-dark btn-social mx-1" href="https://www.linkedin.com/in/joshbwarren/" target="_blank">
-                    <i class="fab fa-linkedin-in fa-lg"></i></a>
-                <a class="btn btn-dark btn-social mx-1" href="mailto:warrenjb86@live.com" target="_blank">
-                    <i class="fas fa-envelope-open fa-lg"></i></a>
-                <a class="btn btn-dark btn-social mx-1" href="https://drive.google.com/file/d/1V4JeI61vq5MIqZbWX5obp0vb2GxOid22/view?usp=sharing" target="_blank">
-                    <i class="fas fa-file fa-lg"></i></a>
-            </div>
+    /* Callouts / cyber accents */
+    .callout {
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.02);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .callout-title {
+      margin: 0 0 10px;
+      font-size: 12px;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .telemetry {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .telemetry .row {
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.02);
+      border-radius: 14px;
+      font-size: 12px;
+      color: rgba(229,231,235,.86);
+    }
+    .tag-ok { color: rgba(34,197,94,.95); font-weight: 900; }
+    .tag-cy { color: rgba(56,189,248,.95); font-weight: 900; }
+
+    /* Gallery grid */
+    .gallery {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .thumb {
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.02);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .thumb:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56,189,248,.35);
+      background: rgba(56,189,248,.06);
+    }
+    .thumb img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .thumb .cap {
+      padding: 10px 12px;
+      font-size: 12px;
+      color: rgba(229,231,235,.86);
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 9999;
+    }
+    .lightbox.open { display: flex; }
+
+    .lightbox-card {
+      width: min(1100px, 100%);
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(7,17,32,.92);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 40px 140px rgba(0,0,0,.65);
+    }
+
+    .lightbox-top {
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+    }
+    .lightbox-title {
+      font-size: 12px;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .close {
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color: rgba(229,231,235,.9);
+      border-radius: 12px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font: inherit;
+    }
+    .close:hover { border-color: rgba(56,189,248,.35); background: rgba(56,189,248,.08); }
+
+    .lightbox-img {
+      display:block;
+      width: 100%;
+      height: auto;
+      max-height: 78vh;
+      object-fit: contain;
+      background: rgba(0,0,0,.25);
+    }
+    .lightbox-meta {
+      padding: 12px 14px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      color: rgba(229,231,235,.86);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px){
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .thumb img { height: 200px; }
+    }
+    @media (max-width: 700px){
+      .gallery { grid-template-columns: 1fr; }
+      .thumb img { height: 220px; }
+      .telemetry { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>Leathercraft</h1>
+        <div class="sub">Handmade goods — skill-building, progress logs, and finished builds.</div>
+      </div>
+
+      <nav aria-label="Site">
+        <a class="navlink" href="index.html">Home</a>
+        <a class="navlink" href="programming.html">Programming</a>
+        <a class="navlink active" href="leathercraft.html">Leathercraft</a>
+        <a class="navlink" href="https://www.linkedin.com/in/joshbwarren/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="navlink" href="https://drive.google.com/file/d/1V4JeI61vq5MIqZbWX5obp0vb2GxOid22/view" target="_blank" rel="noopener">Resume</a>
+        <a class="navlink" href="mailto:warrenjb86@live.com">Email</a>
+      </nav>
+    </header>
+
+  <div class="layout-4 page">
+    <!-- Left sidebar: keep it cyber + relevant -->
+    <aside class="timeline">
+      <h3>Workbench Status</h3>
+
+      <div class="timeline-item active">
+        <span class="year">Current</span>
+        <p><strong>Leathercraft</strong></p>
+        <p>Manual builds • no automation</p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="year">Focus</span>
+        <p><strong>Consistency</strong></p>
+        <p>Edges • stitching • damage control</p>
+      </div>
+
+      <div class="timeline-item">
+        <span class="year">Ops Note</span>
+        <p><strong>Quality Gate</strong></p>
+        <p>If it looks intentional, ship it</p>
+      </div>
+      <!-- Instagram / Signal Source panel -->
+<div class="ig-panel" aria-label="Instagram link panel">
+  <div class="ig-title">Signal Source</div>
+
+  <pre class="ig-terminal"><span class="p">$</span> channel
+<span class="ig-strong">instagram</span>
+
+<span class="p">$</span> content
+$$$ worth of mistakes • carving progress • occasional success
+
+<span class="p">$</span> status
+<span class="ig-live">LIVE</span></pre>
+
+  <a class="ig-cta" href="https://www.instagram.com/almightyleathers/" target="_blank" rel="noopener">
+    Open feed →
+  </a>
+
+  <div class="ig-hint">Tip: leathercraft has no ctrl+z.</div>
+</div>
+    </aside>
+
+    <main class="main-content">
+      <!-- Mini terminal header -->
+      <section class="page-terminal">
+        <div class="bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <div class="bar-title">leathercraft :: portfolio</div>
         </div>
 
-        <header class="masthead2">
-            <div class="container">
-                <div class="masthead-heading2 text-uppercase">Leather</div>
-                <h5><a href="index.html">HOME</a></h5>
-            </div>
-        </header>
+        <div class="body">
+          <div class="line"><span class="p">$</span> mission</div>
+          <div class="out">Build durable, clean pieces — and document progress like an engineer.</div>
 
-        <!-- ============================================================================================== Portfolio Grid ================================================================================================== -->
-
-<section class="page-section bg-light" id="portfolio">
-            <div class="container">
-                <div class="text-center">
-                    <h2 class="section-heading text-uppercase">Leather Craft</h2>
-                </div>
-                <div class="row">
-                    <!-- PMP -->
-                    <div class="col-lg-6 col-sm-12 mb-4">
-                        <p>This section under construction! I will add more to it as soon as I can.</p>
-                    </div>
-                    <div class="col-lg-6 col-sm-12 mb-4">
-                        <img src="assets/img/leather/Leatherspace.jpg" width="100%" height="auto"> </img>
-                    </div>
-            </div>
-</section>
-
- <!-- Image gallery -->
-        <section class="page-section bg-light" id="portfolio">
-            <div class="container">
-                <div class="text-center">
-                    <h2 class="section-heading text-uppercase">Past Leather Projects</h2>
-                    <h3 class="section-subheading text-muted">View my past projects below!</h3>
-                </div>
-                <div class="row">
-                    <!-- First Project -->
-                    <div class="col-lg-4 col-sm-6 mb-4 mb-lg-0">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-toggle="modal" href="#firstproject"
-                                ><div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <img class="img-fluid" src="assets/img/leather/firstwallet.jpg" alt="" /></a>
-                        </div>
-                    </div>
-                    <!-- Bulbasaur Projects -->
-                    <div class="col-lg-4 col-sm-6 mb-4 mb-lg-0">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-toggle="modal" href="#bulbasaur"
-                                ><div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <img class="img-fluid" src="assets/img/leather/bulbaportfoliopic.jpg" alt="" /></a>
-                        </div>
-                    </div>
-                    <!-- Notebook Projects -->
-                    <div class="col-lg-4 col-sm-6 mb-4 mb-lg-0">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-toggle="modal" href="#bluebook"
-                                ><div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <img class="img-fluid" src="assets/img/leather/bluebook.jpg" alt="" /></a>
-                        </div>
-                    </div>
-                    <!-- Cool Skull Projects -->
-                    <div class="col-lg-4 col-sm-6 mb-4 mb-lg-0">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-toggle="modal" href="#coolskull"
-                                ><div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <img class="img-fluid" src="assets/img/leather/coolskull.jpg" alt="" /></a>
-                        </div>
-                    </div>
-                    <!-- Viking War Belt -->
-                    <div class="col-lg-4 col-sm-6 mb-4 mb-lg-0">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-toggle="modal" href="#vikingwarbelt"
-                                ><div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <img class="img-fluid" src="assets/img/leather/viking war belt.jpg" alt="" /></a>
-                        </div>
-                    </div>
-                    <!-- Spirit Wolf -->
-                    <div class="col-lg-4 col-sm-6 mb-4 mb-lg-0">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-toggle="modal" href="#spiritwolf"
-                                ><div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <img class="img-fluid" src="assets/img/leather/Spirit Wolf Bag.jpg" alt="" /></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============================================================================================== Modal ============================================================================================== -->
-        <!-- First Project Modal -->
-        <div class="portfolio-modal modal fade" id="firstproject" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="close-modal" data-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8">
-                                <div class="modal-body">
-                                    <h2 class="text-uppercase">First Project</h2>
-                                    <p class="item-intro text-muted">Wallet</p>
-                                    <img class="img-fluid d-block mx-auto" src="assets/img/leather/firstwallet.jpg" alt="" />
-                                    <h3>Project description</h3>
-                                    <p>
-                                        This was my very first leather project!
-                                        <br>
-                                        <br>
-                                        I made this using a bunch of scrap leather that I bought from Amazon. This is suede leather and I did the sewing 
-                                        by hand. It's not functional and was my first first project that I did after watching a lot of YouTube videos.
-                                    </p>
-                                    <img src="assets/img/leather/insidefirstwallet.jpg" width="100%" height="auto" />
-                                    <img src="assets/img/leather/backfirstwallet.jpg" width="100%" height="auto" />
-                                       
-                                    <div style="text-align: center;">
-                                        <button class="btn btn-primary" data-dismiss="modal" type="button"><i class="fas fa-times mr-1"></i>Close Project</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          <div class="line"><span class="p">$</span> notes</div>
+          <div class="out">Hand tools, patience, repetition. Small improvements every project.</div>
         </div>
-        <!-- Bulbasaur Projects Modal -->
-        <div class="portfolio-modal modal fade" id="bulbasaur" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="close-modal" data-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8">
-                                <div class="modal-body">
-                                    <h2 class="text-uppercase">Leather carving: Bulbasaur</h2>
-                                    <p class="item-intro text-muted">Leather Carving</p>
-                                    <img class="img-fluid d-block mx-auto" src="assets/img/leather/bulbamodalpic.jpg" alt="" />
-                                    <h3>Project description</h3>
-                                    <p>
-                                        I grew up with Pokemon Red/Blue and then Yellow so first generation Pokemon seemed like a wonderful 
-                                        starting point for me to learn how to leather carve.
-                                        <br>
-                                        <br>
-                                        This is 4 to 5 oz vegetable tanned leather. I used oil dyes after doing the initial carving and working the leather. 
-                                    </p>
-                                    <img src="assets/img/leather/bulba1.jpg" width="100%" height="auto" />
-                                    <img src="assets/img/leather/bulba2.jpg" width="100%" height="auto" />
-                                    <img src="assets/img/leather/bulba3.jpg" width="100%" height="auto" />
-                                       
-                                    <div style="text-align: center;">
-                                        <button class="btn btn-primary" data-dismiss="modal" type="button"><i class="fas fa-times mr-1"></i>Close Project</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </section>
+
+      <!-- 1) Journey -->
+      <section class="section" id="journey" aria-labelledby="journey-title">
+        <h2 class="section-title" id="journey-title">My Journey</h2>
+        <p class="section-lede">
+          <!-- Replace with your real story -->
+          By day I work in cybersecurity, spending most of my time behind a computer. Leathercraft became the perfect counterbalance to that world. 
+          There’s something deeply satisfying about stepping away from the digital and working with my hands—cutting, stitching, and shaping something tangible. 
+          While I enjoy assembling a piece from start to finish, what I love most is leather carving. Using stamping and cutting tools to bring patterns and designs to 
+          life allows me to create pieces that are truly unique. Each project is made with the intention that it will not only be used, but that it will age well and last for generations.
+<br><br>
+          Leather has a character that manufactured materials simply don’t have. The small imperfections in a hide—the subtle marks, 
+          variations in grain, and natural scars—are part of the story of the material, and I make a point to preserve them whenever possible. They give each 
+          piece its own identity. My journey into leathercraft has been slow and methodical, learning the fundamentals and taking the time to understand the material 
+          rather than rushing the process. For me, the craft is as much about patience and respect for the leather as it is about the finished product.
+        </p>
+
+        <div class="callout">
+          <div class="callout-title">Shop Telemetry</div>
+          <div class="telemetry">
+            <div class="row"><span>Build cadence</span><span class="tag-ok">Weekly</span></div>
+            <div class="row"><span>QA mindset</span><span class="tag-cy">High</span></div>
+            <div class="row"><span>Failure budget</span><span class="tag-cy">Accepted</span></div>
+            <div class="row"><span>Outcome</span><span class="tag-ok">Craftsmanship</span></div>
+          </div>
         </div>
-        <!-- Viking War Belt Projects Modal -->
-        <div class="portfolio-modal modal fade" id="vikingwarbelt" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="close-modal" data-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8">
-                                <div class="modal-body">
-                                    <h2 class="text-uppercase">Leather carving: Bulbasaur</h2>
-                                    <p class="item-intro text-muted">Leather Carving</p>
-                                    <img class="img-fluid d-block mx-auto" src="assets/img/leather/viking war belt.jpg" alt="" />
-                                    <h3>Project description</h3>
-                                    <p>
-                                        I enjoy going out to events where I can dress up like a Viking so it only made sense that I get started on a Viking war belt project!
-                                        <br>
-                                        <br>
-                                        This is a belt with an 8 oz base and 4 to 5 ounce individual pieces on top. Each of the 5 pieces are veg tan leather. Holding them onto the base 
-                                        are brass rivets. 2 to 3 oz leather straps keep it together. 
-                                        <br>
-                                        <br>
-                                        I thoroughly enjoyed this project and may do several more like it as I branch out and learn more about the craft!
-                                    </p>
-                                    <img src="assets/img/leather/Viking War Belt Tooling 1.jpg" width="100%" height="auto" />
-                                    <img src="assets/img/leather/Viking War Belt Tooling 2.jpg" width="100%" height="auto" />
-                                       
-                                    <div style="text-align: center;">
-                                        <button class="btn btn-primary" data-dismiss="modal" type="button"><i class="fas fa-times mr-1"></i>Close Project</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+      </section>
+
+      <!-- 2) Gallery -->
+      <section class="section" id="gallery" aria-labelledby="gallery-title">
+        <h2 class="section-title" id="gallery-title">Gallery</h2>
+        <p class="section-lede">
+          Click any photo to open a larger view. I’ll keep adding projects as they’re completed.
+        </p>
+
+        <div class="gallery" aria-label="Leathercraft photo gallery">
+          <!-- Replace src + captions -->
+          <button class="thumb" type="button" 
+              data-caption="Passport Wallet — 3-4 oz veg-tan, baby green dragons" 
+              data-images="images/greendragons/babygreendragons1.jpg,images/greendragons/babygreendragons2.jpg,images/greendragons/babygreendragons3.jpg,images/greendragons/babygreendragons4.jpg">
+            <img src="images/greendragons/babygreendragons1.jpg">
+            <div class="cap"><h3>Passport Wallet — 3-4 oz veg-tan, baby green dragons</h3></div>
+          </button>
+
+          <button class="thumb" type="button" 
+              data-caption="Dragon Viking Bag — 3-4 oz veg-tan" 
+              data-images="images/vikinggauntlet/vikinggauntletcarving.jpg, images/vikinggauntlet/vikinggauntletdye.jpg, 
+              images/vikinggauntlet/vikinggauntletassembled.jpg, images/vikinggauntlet/vikinggauntletcomplete1.jpg, images/vikinggauntlet/vikinggauntletcomplete2.jpg,
+              images/vikinggauntlet/vikinggauntletcomplete3.jpg, images/vikinggauntlet/vikinggauntletcomplete4.jpg">
+            <img src="images/vikinggauntlet/vikinggauntletcomplete1.jpg">
+            <div class="cap"><h3>Dragon Viking Bag — 3-4 oz veg-tan</h3></div>
+          </button>
+
+          <button class="thumb" type="button" 
+              data-caption="Dragon Viking Bag — 3-4 oz veg-tan" 
+              data-images="images/dragonvikingbag/dragonvikingbagcomplete1.jpg, images/dragonvikingbag/dragonvikingbagcomplete2.jpg, 
+              images/dragonvikingbag/dragonvikingbagcomplete3.jpg, images/dragonvikingbag/dragonvikingbagcarving1.jpg, 
+              images/dragonvikingbag/dragonvikingbagcarving2.jpg, images/dragonvikingbag/dragonvikingfinishdye.jpg, 
+              images/dragonvikingbag/dragonvikingbagpreassemble.jpg">
+            <img src="images/dragonvikingbag/dragonvikingbagcomplete1.jpg">
+            <div class="cap"><h3>Dragon Viking Bag — 3-4 oz veg-tan</h3></div>
+          </button>
+
+          <button class="thumb" type="button" 
+              data-caption="Viking War belt — 6-8 oz veg-tan with a 8 oz lativa" 
+              data-images="images/vikingwarbelt/carvedwarbelt1.jpg, images/vikingwarbelt/carvedwarbelt2.jpg, images/vikingwarbelt/completedwarbelt.jpg">
+            <img src="images/vikingwarbelt/completedwarbelt.jpg">
+            <div class="cap"><h3>Viking War belt — 6-8 oz veg-tan with a 8 oz lativa</h3></div>
+          </button>
+
+          <button class="thumb" type="button" 
+              data-caption="First Wallet — various leather" 
+              data-images="images/firstproject/firstwallet1.jpg,images/firstproject/firstwallet2.jpg,images/firstproject/firstwallet3.jpg">
+            <img src="images/firstproject/firstwallet1.jpg">
+            <div class="cap">
+              <h3>First project/wallet — various leather</h3>
             </div>
+
+          </button>
         </div>
-        <!-- Spirit Wolf Pouch Projects Modal -->
-        <div class="portfolio-modal modal fade" id="spiritwolf" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="close-modal" data-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8">
-                                <div class="modal-body">
-                                    <h2 class="text-uppercase">Leather carving: Spirit Wolf Pouch</h2>
-                                    <p class="item-intro text-muted">Leather Carving</p>
-                                    <img class="img-fluid d-block mx-auto" src="assets/img/leather/Spirit Wolf Bag.jpg" alt="" />
-                                    <h3>Project description</h3>
-                                    <p>
-                                        This was part of my Viking outfit project and what Viking goes into battle to raid and pillage without a bag to hold all the gold in?!
-                                        <br>
-                                        <br>
-                                        This pouch is tooled 3 oz veg tan leather. The design has a bit of green dye on the head stone. It's stitched together with deer skin leather 
-                                        on the side for some elasticity. It has two loops to accomodate a moderately sized belt with a small leather lace to allow the wearer to 
-                                        secure the flap.
-                                        <br>
-                                        <br>
-                                        The best part of this project was the tooling. I honestly didn't see it coming out this good until it was done. I'm very proud of the work.
-                                    </p>
-                                    <img src="assets/img/leather/Spirit Wolf Tooling.jpg" width="100%" height="auto" />
-                                       
-                                    <div style="text-align: center;">
-                                        <button class="btn btn-primary" data-dismiss="modal" type="button"><i class="fas fa-times mr-1"></i>Close Project</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+      </section>
+    </main>
+  </div>
 
-        <!-- ============================================================================================== ??? ============================================================================================== -->
-<!-- 
-<section class="page-section bg-light" id="portfolio">
-            <div class="container">
-                <div class="text-center">
-                    <h2 class="section-heading text-uppercase">Stuff!!</h2>
-                    <h3 class="section-subheading text-muted">View my previous accomplishments below!</h3>
-                </div>
-                <div class="row">
- 
-                    <div class="col-lg-4 col-sm-12 mb-4">
-                        <div class="portfolio-item">
-                                <img class="img-fluid" src="assets\img\accomplishments\pmp-600px.png" alt=""/>
-                            <div class="portfolio-caption">
-                                <div class="portfolio-caption-heading">Projct Management Professional (PMP)</div>
-                                <div class="portfolio-caption-subheading text-muted">Project Management Institute</div>
-                                <div class="portfolio-caption-subheading text-muted">Credential #: 2995904</div>
-                                <br>
-                                <p>Earned April 2021</p>
-                            </div>
-                        </div>
-                    </div>
+ <!-- Lightbox -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox-card" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="lightbox-top">
+      <div class="lightbox-title">
+        image preview <span id="lbCount" style="opacity:.7; margin-left:10px;"></span>
+      </div>
 
-                    <div class="col-lg-4 col-sm-12 mb-4">
-                        <div class="portfolio-item">
-                                <img class="img-fluid" src="assets\img\accomplishments\seal-csm.png" alt=""/>
-                            <div class="portfolio-caption">
-                                <div class="portfolio-caption-heading">Certified Scrum Master (CSM)</div>
-                                <div class="portfolio-caption-subheading text-muted">Scrum Alliance</div>
-                                <div class="portfolio-caption-subheading text-muted">Credential #: 000881400</div>
-                                <br>
-                                <p>Earned January 2019</p>
-                            </div>
-                        </div>
-                    </div>
-            </div>
-</section>
--->
-
-        <!-- Footer-->
-        <footer class="footer py-4">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-4 text-lg-left">Copyright © joshuabwarren.com 2020</div>
-                        <div class="col-lg-4 my-3 my-lg-0">
-                            <a class="btn btn-dark btn-social mx-2" href="https://github.com/JoshuaBWarren" target="_blank">
-                                <i class="fab fa-github"></i></a>
-                            <a class="btn btn-dark btn-social mx-2" href="https://www.linkedin.com/in/joshbwarren/" target="_blank">
-                                <i class="fab fa-linkedin-in fa-lg"></i></a>
-                            <a class="btn btn-dark btn-social mx-2" href="mailto:warrenjb86@live.com" target="_blank">
-                                <i class="fas fa-envelope-open fa-lg"></i></a>
-                            <a class="btn btn-dark btn-social mx-1" href="https://drive.google.com/file/d/10xU_bdPvJB0BSPK5ppn48HFqhnZRUenq/view?usp=sharing" target="_blank">
-                                <i class="fas fa-file fa-lg"></i></a>
-                        </div>
-                    <!-- <div class="col-lg-4 text-lg-right">
-                        <a class="mr-3" href="#!">Privacy Policy</a>
-                        <a href="#!">Terms of Use</a>
-                    </div> -->
-                    </div>
-                </div>
-            </div>
-        </footer>
-
-
-
-        <!-- Bootstrap core JS-->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.bundle.min.js"></script>
-        <!-- Third party plugin JS-->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
-        <!-- Contact form JS-->
-        <script src="assets/mail/jqBootstrapValidation.js"></script>
-        <script src="assets/mail/contact_me.js"></script>
-        <!-- Core theme JS-->
-        <script src="js/scripts.js"></script>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="close" type="button" id="lbPrev" aria-label="Previous image">◀</button>
+        <button class="close" type="button" id="lbNext" aria-label="Next image">▶</button>
+        <button class="close" type="button" id="lbClose">Close</button>
+      </div>
     </div>
 
-        <!-- ============================================================================================== ABOUT ME SECTION ============================================================================================== -->
+<img class="lightbox-img" id="lbImg" alt="">
+<div class="lightbox-thumbs" id="lbThumbs" aria-label="More angles"></div>
+<div class="lightbox-meta" id="lbMeta"></div>
 
-        <div id="Page2" style="display:none">
-            <button class="aboutme2" a href="#" onclick="return show('Page1','Page2');">Portfolio</button>
-            
-            <div class="findme" style="float: right;" >
-            <br>
-            <div class="text-xl-right">
-                <a class="btn btn-dark btn-social mx-1" href="https://github.com/JoshuaBWarren" target="_blank">
-                    <i class="fab fa-github fa-lg"></i></a>
-                <a class="btn btn-dark btn-social mx-1" href="https://www.linkedin.com/in/joshbwarren/" target="_blank">
-                    <i class="fab fa-linkedin-in fa-lg"></i></a>
-                <a class="btn btn-dark btn-social mx-1" href="mailto:warrenjb86@live.com" target="_blank">
-                    <i class="fas fa-envelope-open fa-lg"></i></a>
-                <a class="btn btn-dark btn-social mx-1" href="https://drive.google.com/file/d/10xU_bdPvJB0BSPK5ppn48HFqhnZRUenq/view?usp=sharing" target="_blank">
-                    <i class="fas fa-file fa-lg"></i></a>
-            </div>
-        </div>
+  </div>
+</div>
 
+ <script>
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbMeta = document.getElementById('lbMeta');
+  const lbClose = document.getElementById('lbClose');
 
+  // NEW: container for angle thumbnails
+  const lbThumbs = document.getElementById('lbThumbs');
 
+  // OPTIONAL: if you still have these from earlier, we'll use them as angle next/prev
+  const lbPrev = document.getElementById('lbPrev');
+  const lbNext = document.getElementById('lbNext');
+  const lbCount = document.getElementById('lbCount');
 
-      </div>
-    </body>
+  let currentImages = [];
+  let currentIndex = 0;
+
+  function getImagesFromButton(btn){
+    const csv = (btn.dataset.images || "").trim();
+    const list = csv.split(",").map(s => s.trim()).filter(Boolean);
+
+    // Fallback to the displayed image if data-images isn't set
+    if (list.length) return list;
+
+    const img = btn.querySelector("img");
+    return img?.src ? [img.src] : [];
+  }
+
+  function renderMain(){
+    const src = currentImages[currentIndex];
+    lbImg.src = src;
+    lbImg.alt = lbMeta.textContent || "Leathercraft image";
+
+    // Update counter if present
+    if (lbCount){
+      lbCount.textContent = currentImages.length > 1
+        ? `(${currentIndex + 1} / ${currentImages.length})`
+        : "";
+    }
+  }
+
+  function renderThumbs(){
+    if (!lbThumbs) return;
+
+    lbThumbs.innerHTML = "";
+
+    // Hide strip if only 1 image
+    if (currentImages.length <= 1){
+      lbThumbs.style.display = "none";
+      return;
+    }
+    lbThumbs.style.display = "flex";
+
+    currentImages.forEach((src, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = (i === currentIndex) ? "active" : "";
+      b.setAttribute("aria-label", `View angle ${i + 1}`);
+
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `Angle ${i + 1}`;
+      b.appendChild(img);
+
+      b.addEventListener("click", () => {
+        currentIndex = i;
+        renderMain();
+        renderThumbs();
+      });
+
+      lbThumbs.appendChild(b);
+    });
+  }
+
+  function openLightbox(btn){
+    lbMeta.textContent = btn.dataset.caption || "";
+    currentImages = getImagesFromButton(btn);
+    currentIndex = 0;
+
+    if (!currentImages.length) return;
+
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    renderMain();
+    renderThumbs();
+  }
+
+  function closeLightbox(){
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+    lbImg.src = "";
+    lbMeta.textContent = "";
+    if (lbThumbs) lbThumbs.innerHTML = "";
+    document.body.style.overflow = "";
+  }
+
+  function nextAngle(){
+    if (currentImages.length <= 1) return;
+    currentIndex = (currentIndex + 1) % currentImages.length;
+    renderMain(); renderThumbs();
+  }
+
+  function prevAngle(){
+    if (currentImages.length <= 1) return;
+    currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+    renderMain(); renderThumbs();
+  }
+
+  // Hook up thumbnails on the page
+  document.querySelectorAll(".thumb").forEach(btn => {
+    btn.addEventListener("click", () => openLightbox(btn));
+  });
+
+  // Close controls
+  lbClose?.addEventListener("click", closeLightbox);
+  lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+
+  // Prev/Next buttons become "prev/next angle"
+  lbNext?.addEventListener("click", nextAngle);
+  lbPrev?.addEventListener("click", prevAngle);
+
+  // Keyboard support
+  document.addEventListener("keydown", (e) => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowRight") nextAngle();
+    if (e.key === "ArrowLeft") prevAngle();
+  });
+</script>
+</body>
 </html>

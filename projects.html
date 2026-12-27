@@ -1,0 +1,515 @@
+<!-- projects.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Projects | Your Name</title>
+  <meta name="description" content="A curated archive of past projects: builds, experiments, and case studies." />
+
+  <!-- Use the SAME shared stylesheet your other pages use -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Page-only extras (kept consistent with the leathercraft/programming vibe) -->
+  <style>
+    /* Background / atmosphere (subtle cyber grid) */
+    .bg-grid{
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: .28;
+      background:
+        radial-gradient(circle at 25% 10%, rgba(96,165,250,.25), transparent 35%),
+        radial-gradient(circle at 80% 35%, rgba(34,211,238,.18), transparent 38%),
+        linear-gradient(to bottom, rgba(0,0,0,.15), rgba(0,0,0,.55)),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0, rgba(255,255,255,.06) 1px, transparent 1px, transparent 34px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0, rgba(255,255,255,.05) 1px, transparent 1px, transparent 34px);
+      pointer-events: none;
+    }
+
+    /* Consistent page container spacing */
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Hero */
+    .hero{
+      padding: 70px 0 28px;
+    }
+    .hero h1{
+      margin: 0 0 12px;
+      letter-spacing: -.02em;
+    }
+    .hero p{
+      margin: 0;
+      max-width: 72ch;
+      opacity: .92;
+      line-height: 1.6;
+    }
+
+    /* Layout blocks */
+    .section{
+      padding: 26px 0;
+    }
+    .section-title{
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 12px;
+    }
+    .section-title h2{
+      margin: 0;
+    }
+    .muted{
+      opacity: .82;
+    }
+
+    /* Cards grid */
+    .grid{
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .col-12{ grid-column: span 12; }
+    .col-6{ grid-column: span 6; }
+    .col-4{ grid-column: span 4; }
+    @media (max-width: 900px){
+      .col-6, .col-4{ grid-column: span 12; }
+      .hero{ padding-top: 54px; }
+    }
+
+    /* If your style.css already defines .card, this will simply add polish */
+    .card{
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(17,24,39,.55);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.06),
+        0 10px 30px rgba(0,0,0,.25);
+      backdrop-filter: blur(10px);
+    }
+    .card h3{
+      margin: 0 0 8px;
+    }
+    .card p{
+      margin: 0;
+      line-height: 1.55;
+      opacity: .92;
+    }
+
+    /* Pills/tags (matches the “pill” concept you already use) */
+    .tags{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .pill{
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      font-size: 12px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    /* Project card header row */
+    .meta-row{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .meta-left{
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .meta-left .small{
+      font-size: 13px;
+      opacity: .82;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .meta-right{
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: inherit;
+      text-decoration: none;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .btn:hover{
+      border-color: rgba(96,165,250,.75);
+      box-shadow: 0 0 0 4px rgba(96,165,250,.14);
+    }
+
+    /* CSS-only “lightbox” for screenshots */
+    .thumbs{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .thumb{
+      width: 90px;
+      height: 64px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      display: inline-flex;
+      overflow: hidden;
+      text-decoration: none;
+    }
+    .thumb img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .lightbox{
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 18px;
+      background: rgba(0,0,0,.75);
+      z-index: 50;
+    }
+    .lightbox:target{
+      display: grid;
+    }
+    .lightbox .frame{
+      max-width: min(980px, 96vw);
+      max-height: 86vh;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(17,24,39,.9);
+      box-shadow: 0 22px 70px rgba(0,0,0,.55);
+    }
+    .lightbox img{
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .lightbox .cap{
+      padding: 12px 14px;
+      font-size: 14px;
+      opacity: .9;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+    .x{
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: inherit;
+    }
+
+    /* Expandable case study (no JS) */
+    details{
+      margin-top: 12px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    summary{
+      cursor: pointer;
+      user-select: none;
+      font-weight: 600;
+      opacity: .95;
+    }
+    details p{
+      margin-top: 10px;
+    }
+
+    /* Footer */
+    footer{
+      padding: 30px 0 50px;
+      opacity: .85;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Header / Nav (match your other pages) -->
+  <header class="wrap" style="padding:18px 18px 0;">
+    <nav style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
+      <a href="index.html" class="btn" aria-label="Home">
+        <!-- Keep it simple; your style.css likely handles typography -->
+        <span style="font-weight:800;letter-spacing:.06em;">YOUR NAME</span>
+      </a>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+        <a class="btn" href="leathercraft.html">Leathercraft</a>
+        <a class="btn" href="programming.html">Programming</a>
+        <a class="btn" href="projects.html" aria-current="page">Projects</a>
+        <!-- Add/remove links as needed -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main class="wrap">
+    <section class="hero">
+      <h1>Projects</h1>
+      <p class="muted">
+        A curated archive of work I’ve shipped—things I built, improved, or rescued from the void.
+        Think of it like a casefile drawer: outcomes first, details second.
+      </p>
+
+      <div class="tags" aria-label="Quick tags">
+        <span class="pill">Case Studies</span>
+        <span class="pill">Builds</span>
+        <span class="pill">Automation</span>
+        <span class="pill">Security</span>
+      </div>
+    </section>
+
+    <!-- Featured -->
+    <section class="section">
+      <div class="section-title">
+        <h2>Featured</h2>
+        <span class="muted">3 highlights</span>
+      </div>
+
+      <div class="grid">
+        <!-- FEATURED 1 -->
+        <article class="card col-4">
+          <div class="meta-row">
+            <div class="meta-left">
+              <h3 style="margin:0;">Project Title One</h3>
+              <div class="small">2026 · Program / Client · Role</div>
+            </div>
+            <div class="meta-right">
+              <a class="btn" href="#" title="Link to repo or live demo">Demo</a>
+            </div>
+          </div>
+
+          <p>
+            One-liner outcome. Example: “Reduced proposal turnaround time by 32% by redesigning intake + automating status reporting.”
+          </p>
+
+          <div class="tags">
+            <span class="pill">KPI</span>
+            <span class="pill">Automation</span>
+            <span class="pill">Dashboards</span>
+          </div>
+
+          <details>
+            <summary>Case notes</summary>
+            <p><strong>Problem:</strong> What was broken / slow / risky?</p>
+            <p><strong>Approach:</strong> What you did (tools, process, constraints).</p>
+            <p><strong>Impact:</strong> Metrics, time saved, quality improvements.</p>
+          </details>
+        </article>
+
+        <!-- FEATURED 2 -->
+        <article class="card col-4">
+          <div class="meta-row">
+            <div class="meta-left">
+              <h3 style="margin:0;">Project Title Two</h3>
+              <div class="small">2025 · Internal Tooling · Builder</div>
+            </div>
+            <div class="meta-right">
+              <a class="btn" href="#" title="Link to write-up">Write-up</a>
+            </div>
+          </div>
+
+          <p>
+            One-liner outcome. Example: “Built a lightweight portfolio site with clean navigation, modal galleries, and consistent theming.”
+          </p>
+
+          <div class="tags">
+            <span class="pill">Web</span>
+            <span class="pill">UI</span>
+            <span class="pill">Brand</span>
+          </div>
+
+          <!-- Optional thumbnails (CSS-only enlarge) -->
+          <div class="thumbs" aria-label="Screenshots">
+            <a class="thumb" href="#p2shot1" aria-label="Open screenshot 1">
+              <img src="images/project2-1.jpg" alt="Screenshot 1 (replace)" />
+            </a>
+            <a class="thumb" href="#p2shot2" aria-label="Open screenshot 2">
+              <img src="images/project2-2.jpg" alt="Screenshot 2 (replace)" />
+            </a>
+          </div>
+        </article>
+
+        <!-- FEATURED 3 -->
+        <article class="card col-4">
+          <div class="meta-row">
+            <div class="meta-left">
+              <h3 style="margin:0;">Project Title Three</h3>
+              <div class="small">2024 · Security · Lead</div>
+            </div>
+            <div class="meta-right">
+              <a class="btn" href="#" title="Link to repo">Repo</a>
+            </div>
+          </div>
+
+          <p>
+            One-liner outcome. Example: “Standardized engagement closeout so stakeholders always get deliverables + next actions.”
+          </p>
+
+          <div class="tags">
+            <span class="pill">Process</span>
+            <span class="pill">SLA</span>
+            <span class="pill">Delivery</span>
+          </div>
+
+          <details>
+            <summary>What shipped</summary>
+            <p>• Templates • Checklists • Reporting • Handoff cadence</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- Archive -->
+    <section class="section">
+      <div class="section-title">
+        <h2>Project archive</h2>
+        <span class="muted">Add as many as you want</span>
+      </div>
+
+      <div class="grid">
+        <!-- ARCHIVE ITEM -->
+        <article class="card col-6">
+          <div class="meta-row">
+            <div class="meta-left">
+              <h3 style="margin:0;">Archived Project A</h3>
+              <div class="small">2023 · Category · Role</div>
+            </div>
+            <div class="meta-right">
+              <a class="btn" href="#">Link</a>
+            </div>
+          </div>
+          <p>Short description. Keep it outcome-focused.</p>
+          <div class="tags">
+            <span class="pill">Tag</span>
+            <span class="pill">Tag</span>
+            <span class="pill">Tag</span>
+          </div>
+        </article>
+
+        <article class="card col-6">
+          <div class="meta-row">
+            <div class="meta-left">
+              <h3 style="margin:0;">Archived Project B</h3>
+              <div class="small">2022 · Category · Role</div>
+            </div>
+            <div class="meta-right">
+              <a class="btn" href="#">Link</a>
+            </div>
+          </div>
+          <p>Short description. Keep it clean and skimmable.</p>
+          <div class="tags">
+            <span class="pill">Tag</span>
+            <span class="pill">Tag</span>
+          </div>
+        </article>
+
+        <article class="card col-12">
+          <div class="meta-row">
+            <div class="meta-left">
+              <h3 style="margin:0;">Long-form / Multi-phase Project</h3>
+              <div class="small">2021–2024 · Program · Owner</div>
+            </div>
+            <div class="meta-right">
+              <a class="btn" href="#">Overview</a>
+              <a class="btn" href="#">Artifacts</a>
+            </div>
+          </div>
+          <p>
+            Use the wide card for projects with more context: multi-quarter programs, big migrations, or major initiatives.
+          </p>
+
+          <details>
+            <summary>Timeline + impact</summary>
+            <p><strong>Phase 1:</strong> Discovery / intake cleanup</p>
+            <p><strong>Phase 2:</strong> Automation / dashboards</p>
+            <p><strong>Phase 3:</strong> Governance / closeout</p>
+            <p><strong>Result:</strong> Add your metrics / wins here.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- Notes / CTA -->
+    <section class="section">
+      <div class="card">
+        <h2 style="margin:0 0 10px;">Want the “security vibe” version?</h2>
+        <p class="muted" style="margin:0;">
+          Keep your blurbs framed like incident reports: <strong>Signal</strong> (problem), <strong>Response</strong> (what you built),
+          <strong>Outcome</strong> (measurable impact). It reads crisp and looks intentional.
+        </p>
+
+        <div class="tags" style="margin-top:14px;">
+          <span class="pill">Signal</span>
+          <span class="pill">Response</span>
+          <span class="pill">Outcome</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="muted">© <span id="year">2026</span> Your Name · Built with HTML + CSS</div>
+      <!-- No JS required. If you want dynamic year, add it manually or later. -->
+    </footer>
+  </main>
+
+  <!-- CSS-only lightboxes for Featured #2 thumbnails (replace images + captions) -->
+  <div id="p2shot1" class="lightbox" aria-label="Screenshot 1 overlay">
+    <div class="frame">
+      <img src="images/project2-1.jpg" alt="Project 2 screenshot 1 (replace)" />
+      <div class="cap">
+        <span>Project Title Two — Screenshot 1</span>
+        <a class="x" href="#" aria-label="Close">Close</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="p2shot2" class="lightbox" aria-label="Screenshot 2 overlay">
+    <div class="frame">
+      <img src="images/project2-2.jpg" alt="Project 2 screenshot 2 (replace)" />
+      <div class="cap">
+        <span>Project Title Two — Screenshot 2</span>
+        <a class="x" href="#" aria-label="Close">Close</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
