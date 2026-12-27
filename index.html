@@ -1,1125 +1,291 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="" />
-        <meta name="author" content="" />
-        <title>My Projects Portfolio</title>
-        <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
-        <!-- Font Awesome icons (free version)-->
-        <script src="https://use.fontawesome.com/releases/v5.13.0/js/all.js" crossorigin="anonymous"></script>
-        <!-- RUM (Real User Metrics) script to measure and track the performance of the site-->
-        <script>
-            'undefined'=== typeof _trfq || (window._trfq = []);'undefined'=== typeof _trfd &&
-                (window._trfd=[]),_trfd.push(
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Joshua Warren</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+  /* ===== Color Boost Overrides (index.html only) ===== */
 
-                {'tccl.baseHost':'$BASEHOST'}),_trfd.push(
+  /* 1) Stronger ambient background glow */
+  body{
+    background:
+      radial-gradient(900px 520px at 20% 18%, rgba(34,197,94,.22), transparent 60%),
+      radial-gradient(900px 560px at 80% 10%, rgba(56,189,248,.22), transparent 60%),
+      radial-gradient(700px 520px at 70% 75%, rgba(56,189,248,.10), transparent 65%),
+      var(--bg);
+  }
 
-                {'ap':'$AP'},{'server':'$HOSTNAME'},{'id':'$ID'})
-            // Monitoring performance to make your website faster. If you want to opt-out, please contact web hosting support.
-        </script>
-        <script src='https://img1.wsimg.com/tcc/tcc_l.combined.1.0.6.min.js'></script>
-        <!-- Google fonts-->
-        <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
-        <link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
-        <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css" />
-        <!-- Core theme CSS (includes Bootstrap)-->
-        <link href="css/styles.css" rel="stylesheet" />
-    </head>
-    <body id="page-top">
-        <div id="Page1">
+  /* 2) Slightly brighter panels so accents pop */
+  .window,
+  .timeline,
+  .section{
+    background: rgba(7,17,32,.78) !important;
+  }
 
-        <!-- ============================================================================================== Find Me Nav ================================================================================================== -->
-        <div class="findme" style="float: right;" >
-            <br>
-            <div class="text-xl-right">
-                <a class="btn btn-dark btn-social mx-1" href="https://github.com/JoshuaBWarren" target="_blank">
-                    <i class="fab fa-github fa-lg"></i></a>
-                <a class="btn btn-dark btn-social mx-1" href="https://www.linkedin.com/in/joshbwarren/" target="_blank">
-                    <i class="fab fa-linkedin-in fa-lg"></i></a>
-                <a class="btn btn-dark btn-social mx-1" href="mailto:warrenjb86@live.com" target="_blank">
-                    <i class="fas fa-envelope-open fa-lg"></i></a>
-                <a class="btn btn-dark btn-social mx-1" href="https://drive.google.com/file/d/1V4JeI61vq5MIqZbWX5obp0vb2GxOid22/view?usp=sharing" target="_blank">
-                    <i class="fas fa-file fa-lg"></i></a>
-            </div>
-        </div>
+  /* 3) Cyber “halo” around the terminal window */
+  .window{
+    box-shadow:
+      0 30px 90px rgba(0,0,0,.45),
+      0 0 60px rgba(56,189,248,.16),
+      0 0 90px rgba(34,197,94,.10) !important;
+  }
 
-        <!-- Masthead-->
-        <header class="masthead">
-            <div class="container">
-                <div class="masthead-subheading">Joshua Warren, PMP, CSM</div>
-                <div class="masthead-heading text-uppercase">Program Manager</div>
-                <h5 class="section-subheading" style="margin-top: -30px;"><i>Based in Tacoma, Washington</i></h5>
+  /* 4) Make section titles more vibrant (but not neon) */
+  .section-title{
+    color: rgba(56,189,248,.95) !important;
+  }
 
-            </div>
-        </header>
+  /* 5) Boost the terminal prompt + pill borders slightly */
+  .p{
+    color: rgba(34,197,94,.95) !important;
+  }
+/* Pills: HIGH-POP blue (index only) */
+.pill{
+  border-color: rgba(96,165,250,.85) !important;
+  background: rgba(96,165,250,.28) !important;
+  color: rgba(255,255,255,.96) !important;
 
-        <!-- ============================================================================================== Introduction ==================asdf============================================================================ -->
+  /* text styling */
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  font-size: 12px !important;
+  letter-spacing: .08em !important;
+  text-shadow: 0 1px 12px rgba(96,165,250,.38) !important;
 
-        <section class="page-section">
-            <div class="container" style="max-width: 1500px;">
-                <div class="text-center">
-                    <h2 class="section-heading text-uppercase">About Me</h2>
-                </div>
-            </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 col-sm-12 mb-4">
-                        <p> 
-                            Program Manager passionate about process improvement with strong leadership skills. Over 5 years experience in Project/Program Management in the 
-                            Cyber Security industry. Security minded and driven, he manages programs to create efficiency where it's needed and drives change where it's required.
-                            <br>
-                            <br>
-                            Currently working at Leviathan Security Group in Seattle, Washington.
-                        </p>
-                    </div>
-                    <div class="col-lg-4 col-sm-12 mb-4">
-                        <div>
-                            <p>Click below to see what I love doing in my spare time!</p>
-                                <h5><a href="programming.html">Programming</a></h5> 
-                                <h5><a href="leathercraft.html">Leather Craft</a></h5> 
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+  /* inner shine + outer glow */
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    0 0 0 4px rgba(96,165,250,.18),
+    0 10px 30px rgba(0,0,0,.25) !important;
+}
 
-        <!-- ============================================================================================== Portfolio Grid ==================asdf============================================================================ -->
+.pill:hover{
+  border-color: rgba(96,165,250,1) !important;
+  background: rgba(96,165,250,.40) !important;
 
+  text-shadow: 0 1px 16px rgba(96,165,250,.55) !important;
 
-        <!-- Title -->
-        <section class="page-section bg-light" id="portfolio">
-            <div class="container">
-                <div class="text-center">
-                    <h2 class="section-heading text-uppercase">Portfolio</h2>
-                    <h3 class="section-subheading text-muted">View my past projects below!</h3>
-                </div>
-                <div class="row">
-                    <!-- VRM Module in ServiceNow -->
-                    <div class="col-lg-4 col-sm-12 mb-4">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-toggle="modal" href="#VRM"
-                                ><div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <img class="img-fluid" src="assets/img/portfoliomodalimage/vendorisk.jpeg" alt=""
-                            /></a>
-                            <div class="portfolio-caption">
-                                <div class="portfolio-caption-heading">VRM Implementation via ServiceNow</div>
-                                <div class="portfolio-caption-subheading text-muted">Tech</div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Pathfinder -->
-                    <div class="col-lg-4 col-sm-12 mb-4">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-toggle="modal" href="#PathfinderModal"
-                                ><div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <img class="img-fluid" src="assets/img/portfoliomodalimage/PathfinderImageFile.png" alt=""
-                            /></a>
-                            <div class="portfolio-caption">
-                                <div class="portfolio-caption-heading">Pathfinder</div>
-                                <div class="portfolio-caption-subheading text-muted">Business</div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- NHO Playbook -->
-                    <div class="col-lg-4 col-sm-6 mb-4">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-toggle="modal" href="#NHOModal"
-                                ><div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <img class="img-fluid" src="assets/img/portfoliomodalimage/amazon nho.jpg" alt=""
-                            /></a>
-                            <div class="portfolio-caption">
-                                <div class="portfolio-caption-heading">The New Hire Orientation (NHO) Playbook</div>
-                                <div class="portfolio-caption-subheading text-muted">Tech</div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Delridge Community Program -->
-                    <div class="col-lg-4 col-sm-6 mb-4">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-toggle="modal" href="#DelridgeModal"
-                                ><div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <img class="img-fluid" src="assets/img/portfoliomodalimage/employee-training-program-featured.png" alt=""
-                            /></a>
-                            <div class="portfolio-caption">
-                                <div class="portfolio-caption-heading">Delridge Community Program</div>
-                                <div class="portfolio-caption-subheading text-muted">Education</div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- 2019 Computer Science Internship -->
-                    <div class="col-lg-4 col-sm-6 mb-4">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-toggle="modal" href="#InternshipModal"
-                                ><div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <img class="img-fluid" src="assets/img/portfoliomodalimage/comp-sci.jpg" alt=""
-                            /></a>
-                            <div class="portfolio-caption">
-                                <div class="portfolio-caption-heading">2019 Computer Science Internship</div>
-                                <div class="portfolio-caption-subheading text-muted">Education</div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- CK Employee Website -->
-                    <div class="col-lg-4 col-sm-6 mb-4 mb-lg-0">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-toggle="modal" href="#CKEmployeeWebsiteModal"
-                                ><div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <img class="img-fluid" src="assets/img/portfoliomodalimage/ckwebsitedesign.jpg" alt=""
-                            /></a>
-                            <div class="portfolio-caption">
-                                <div class="portfolio-caption-heading">CK Employee Website</div>
-                                <div class="portfolio-caption-subheading text-muted">Tech</div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Onsite Tech Training Program -->
-                    <div class="col-lg-4 col-sm-6 mb-4 mb-sm-0">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-toggle="modal" href="#BCTrainingProgramModal"
-                                ><div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <img class="img-fluid" src="assets/img/portfoliomodalimage/biomedical.jpg" alt=""
-                            /></a>
-                            <div class="portfolio-caption">
-                                <div class="portfolio-caption-heading">Onsite Calibration Technican Training Program</div>
-                                <div class="portfolio-caption-subheading text-muted">Tech</div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- GBS Antenna Replacement -->
-                    <div class="col-lg-4 col-sm-6">
-                        <div class="portfolio-item">
-                            <a class="portfolio-link" data-toggle="modal" href="#GBSModal"
-                                ><div class="portfolio-hover">
-                                    <div class="portfolio-hover-content"><i class="fas fa-plus fa-3x"></i></div>
-                                </div>
-                                <img class="img-fluid" src="assets/img/portfoliomodalimage/uss enterprise.jpg" alt=""
-                            /></a>
-                            <div class="portfolio-caption">
-                                <div class="portfolio-caption-heading">Global Broadcast Service (GBS) Antenna Replacement</div>
-                                <div class="portfolio-caption-subheading text-muted">Military</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    0 0 0 5px rgba(96,165,250,.26),
+    0 0 28px rgba(96,165,250,.22),
+    0 14px 40px rgba(0,0,0,.30) !important;
+  transform: translateY(-1px);
+}
 
-        <!-- ============================================================================================== About ============================================================================================== -->
-        <section class="page-section" id="about">
-            <div class="container" style="max-width: 1500px;">
-                <div class="text-center">
-                    <h2 class="section-heading text-uppercase">Timeline</h2>
-                    <h3 class="section-subheading text-muted">Work history</h3>
-                </div>
-                <ul class="timeline">
-                    <!-- Be Part of the Story Bubble -->
-                    <li class="timeline-inverted">
-                        <div class="timeline-image">
-                            <h4>Be Part<br />Of The<br />Story!</h4>
-                        </div>
-                    </li>
-                    <!-- Leviathan Security Group -->
-                    <li class="timeline-inverted">
-                        <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/logos/lsg logo.png" alt="" /></div>
-                        <div class="timeline-panel">
-                            <div class="timeline-heading">
-                                <h4>2022 - Present</h4>
-                                <h4 class="subheading">Leviathan Security Group</h4>
-                            </div>
-                            <div class="card-body">
-                                <p class="text-muted">
-                                    Joshua currently works for Leviathan Security Group as a Program Manager.
+.pill:active{
+  transform: translateY(0px);
+}
 
-                                    He leads and manages highly technical staff of Cyber security professionals by organizating, planning, and directing 
-                                    team members to meet and exceed program objectives & timelines. He serves as the primary point of contact for 
-                                    all deliverables and spearheads the review, validation, testing, development, and implementation of security 
-                                    documentation, processes, and controls. He also provides training and mentoring to junior personnel.
-                                </p></div>
-                        </div>
-                    </li>
-                    <!-- lululemon -->
-                    <li>
-                        <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/Lululemon.jpg" alt="" /></div>
-                        <div class="timeline-panel">
-                            <div class="timeline-heading">
-                                <h4>2021 - 2022</h4>
-                                <h4 class="subheading">lululemon</h4>
-                            </div>
-                            <div class="timeline-body">
-                                <p class="text-muted">
-                                    Joshua worked for IT Governance, Risk and Compliance team as a Cybersecurity Project Manager.
+.pill.disabled{
+  border-color: rgba(255,255,255,.18) !important;
+  background: rgba(255,255,255,.04) !important;
+  color: rgba(255,255,255,.70) !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
 
-                                    He provided project management support as well as tracking of initiatives and weekly reporting of metrics 
-                                    via Power BI. He also created more efficient processes with ServiceNow and assessment .
-                                </p></div>
-                        </div>
-                    </li>
+  /* 6) Give the timeline “active” item a bit more presence */
+  .timeline-item.active{
+    border-color: rgba(34,197,94,.35) !important;
+    box-shadow: 0 0 0 6px rgba(34,197,94,.08) !important;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
 
-                    <!-- Microsoft -->
-                    <li class="timeline-inverted">
-                        <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/microsoft.jpg" alt="" /></div>
-                        <div class="timeline-panel">
-                            <div class="timeline-heading">
-                                <h4>2020 - 2021</h4>
-                                <h4 class="subheading">Microsoft</h4>
-                            </div>
-                            <div class="card-body">
-                                <p class="text-muted">
-                                    Joshua worked for the Trust and Integrity Protection (TrIP) team as a Buisness and Project Manager. He worked 
-                                    on a variety of projects as well as optimized various processes within the Rhythm of Business (ROB).<br><br>
-                                    He also provided support for other various teams to include the risk intake process, internal and external 
-                                    communications, as well as the organization's budget.
-                                </p></div>
-                        </div>
-                    </li>
-                    <!-- Amazon -->
-                    <li>
-                        <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/amazon.jpeg" alt="" /></div>
-                        <div class="timeline-panel">
-                            <div class="timeline-heading">
-                                <h4>2019 - 2020</h4>
-                                <h4 class="subheading">Amazon</h4>
-                            </div>
-                            <div class="timeline-body">
-                                <p class="text-muted">
-                                    The Global Learning and Development (GLD) New Hire Oriention (NHO) team needed a platform designed 
-                                    to provide a, "one stop shop" location for all things NHO. The goal was to allow for all NHO site locations 
-                                    to have a source of information to create a standardized, "Day 1" experience. <br><br> Joshua chose 
-                                    to use SharePoint and created the entire site from the ground up. He managed permissions, created 
-                                    and maintained Document Libraries, and subsites for other NHO locations to house their own information. 
-                                    <br><br> During this time he also communicated, updated, and maintained team Wiki's.
-                                </p></div>
-                        </div>
-                    </li>
-                    <!-- Computing Kids -->
-                    <li class="timeline-inverted">
-                        <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/ck.png" alt="" /></div>
-                        <div class="timeline-panel">
-                            <div class="timeline-heading">
-                                <h4>2018 - 2019</h4>
-                                <h4 class="subheading">Computing Kids</h4>
-                            </div>
-                            <div class="timeline-body">
-                                <p class="text-muted">
-                                    Joshua was first hired on to be the Teacher Supervisor. He trained, mentored, and 
-                                    gave support to teachers who travel to different school systems in the Seattle area to teach kids how 
-                                    to code. He was also responsible for the creation and maintance of the programs and materials used to 
-                                    include HTML/CSS, JavaScript, Java, and Python. <br><br> Next, he was promoted to Technical Project Manager 
-                                    where he worked with multiple software development teams internationally to address issues and improve 
-                                    quality. <br><br> Lastly, he was responsible for the advertising and hiring of Computer Science students at 
-                                    the University of Washington - Bothel taking their Master's in Computer Science program to participate 
-                                    in an internship for school credits.
-                                </p></div>
-                        </div>
-                    </li>
-                    <!-- Fukda Denshi -->
-                    <li>
-                        <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/fukuda.jpg" alt="Patient Monitors" /></div>
-                        <div class="timeline-panel">
-                            <div class="timeline-heading">
-                                <h4>2017 - 2018</h4>
-                                <h4 class="subheading">Fukuda Denshi</h4>
-                            </div>
-                            <div class="timeline-body">
-                                <p class="text-muted">
-                                    While going to school for Computer Science, Joshua worked on Patient Monitor units as well as provided 
-                                    over the phone support for customers nation wide. These patient monitors are what hospital systems use to monitors
-                                    a patients vitals such as their spO2, blood pressure, and ECG.
-                                </p></div>
-                        </div>
-                    </li>
-                    <!-- Cyan Swim Academy -->
-                    <li class="timeline-inverted">
-                        <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/pool.jpg" alt="Swimming Pool" /></div>
-                        <div class="timeline-panel">
-                            <div class="timeline-heading">
-                                <h4>2016 - 2017</h4>
-                                <h4 class="subheading">Cyan Swim Academy</h4>
-                            </div>
-                            <div class="timeline-body">
-                                <p class="text-muted">
-                                    Joshua joined this company weeks before they opened and created their social presence on 
-                                    Google Maps and creating/managing their social media accounts to include Facebook, Twitter, 
-                                    and Yelp!. <br><br> He managed the onboarding and training of all new employees for the company 
-                                    as well as independent contractors to whom provided necessary services to the pool and 
-                                    building. <br><br> Either leading or participating, he provided feedback on business related 
-                                    topics and issues. 
-                                </p></div>
-                        </div>
-                    </li>
-                    <!-- BC Group Intl. -->
-                    <li>
-                        <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/bcgroup.jpg" alt="Biomedical Devices" /></div>
-                        <div class="timeline-panel">
-                            <div class="timeline-heading">
-                                <h4>2013 - 2015</h4>
-                                <h4 class="subheading">BC Group International</h4>
-                            </div>
-                            <div class="timeline-body">
-                                <p class="text-muted">
-                                    His first job after the Navy, Joshua was first hired as an Onsite 
-                                    Calibration Technician. His job was to travel to hospital sites all over the United States 
-                                    to provide calibration and repair services. <br><br> Joshua provided expertise with biomedical 
-                                    issues and problems while assisting the hospital teams with their equipment needs. <br><br> 
-                                    Joshua was then promoted to Onsite Coordinator to help and assist with the planning and 
-                                    coordination of Onsite Technicians <br><br> During his time with BC Group, Joshua identified the 
-                                    need for a training program to better prepare and train incomming new Calibration Technicians. 
-                                    <br><br> Affectionately dubbed the, "How-to BC" training program, Joshua reduced the uptime from 
-                                    hire to hospital sites by 50%.
-                                </p></div>
-                        </div>
-                    </li>
-                    <!-- USN -->
-                    <li class="timeline-inverted">
-                        <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/about/smallcvn65.jpg" alt="USS Enterprise" /></div>
-                        <div class="timeline-panel">
-                            <div class="timeline-heading">
-                                <h4>2006 - 2012</h4>
-                                <h4 class="subheading">United States Navy</h4>
-                            </div>
-                            <div class="timeline-body">
-                                <p class="text-muted">
-                                    Joining in August of 2006, Joshua graduated from bootcamp in October of the 
-                                    same here. With the designation of Electronics Technician (ET), he completed A-school in 
-                                    Great Lakes, Illinois before transfering to Norfolk, VA to serve onboard the USS Enterprise 
-                                    (CVN - 65). <br><br> His expertise was in External Communications where he maintained and repaired 
-                                    the WSC-3 UHF Transceiver radio systems as well as the SATCOM UHF Radio systems equating to 
-                                    millions of dollars. He was also solely responsiple for the SINCGARS and GRC-211 radio 
-                                    systems. <br><br> Joshua was the Senior Technician of his division where he was responsible 
-                                    for the training of incoming ET's as well as leading teams of junior Sailors.
-                                </p></div>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </section>
+    <header>
+      <div class="brand">
+        <h1>joshua<span>.</span>warren</h1>
+        <div class="sub">Senior Program Manager — Cybersecurity • Program strategy & delivery • Stakeholder alignment • Building visibility through metrics</div>
+      </div>
 
-        <!-- ============================================================================================== ACCOMPLISHMENTS ============================================================================================== -->
-<section class="page-section bg-light" id="portfolio">
-            <div class="container">
-                <div class="text-center">
-                    <h2 class="section-heading text-uppercase">Accomplishments</h2>
-                    <h3 class="section-subheading text-muted">View my previous accomplishments below!</h3>
-                </div>
-                <div class="row">
-                    <!-- PMP -->
-                    <div class="col-lg-4 col-sm-12 mb-4">
-                        <div class="portfolio-item">
-                                <img class="img-fluid" src="assets\img\accomplishments\pmp-600px.png" alt=""/>
-                            <div class="portfolio-caption">
-                                <div class="portfolio-caption-heading">Projct Management Professional (PMP)</div>
-                                <div class="portfolio-caption-subheading text-muted">Project Management Institute</div>
-                                <div class="portfolio-caption-subheading text-muted">Credential #: 2995904</div>
-                                <br>
-                                <p>Earned April 2021</p>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- CSM -->
-                    <div class="col-lg-4 col-sm-12 mb-4">
-                        <div class="portfolio-item">
-                                <img class="img-fluid" src="assets\img\accomplishments\seal-csm.png" alt=""/>
-                            <div class="portfolio-caption">
-                                <div class="portfolio-caption-heading">Certified Scrum Master (CSM)</div>
-                                <div class="portfolio-caption-subheading text-muted">Scrum Alliance</div>
-                                <div class="portfolio-caption-subheading text-muted">Credential #: 000881400</div>
-                                <br>
-                                <p>Earned January 2019</p>
-                            </div>
-                        </div>
-                    </div>
-            </div>
-</section>
-
-        <section class="page-section" id="contact">
-            <div class="container">
-                
-                <div class="text-center">
-                    <h2 class="section-heading text-uppercase">Contact Me!</h2>
-                    <h3 class="section-subheading" style="color: white;">If you think I'd make a great fit at your company or on your project team, drop me a line!</h3>
-                </div>
-                <form id="contactForm" name="sentMessage" method="post" action="contact_me.php">
-                    <div class="row align-items-stretch mb-5">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <input class="form-control" id="name" name="name" type="text" placeholder="Your Name *" required data-validation-required-message="Please enter your name." />
-                                <p class="help-block text-danger"></p>
-                            </div>
-                            <div class="form-group">
-                                <input class="form-control" id="email" name="email" type="email" placeholder="Your Email *" required data-validation-required-message="Please enter your email address." />
-                                <p class="help-block text-danger"></p>
-                            </div>
-                            <div class="form-group mb-md-0">
-                                <input class="form-control" id="phone" name="phone" type="tel" placeholder="Your Phone" />
-                                <p class="help-block text-danger"></p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group form-group-textarea mb-md-0">
-                                <textarea class="form-control" id="message" name="message" placeholder="Your Message *" required data-validation-required-message="Please enter a message."></textarea>
-                                <p class="help-block text-danger"></p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="text-center">
-                        <div id="success"></div>
-                        <button class="btn btn-primary btn-xl text-uppercase" id="sendMessageButton" type="submit">Send Message</button>
-                    </div>
-                </form>
-                
-            </div>
-        </section>
-
-        <!-- Footer-->
-        <footer class="footer py-4">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-4 text-lg-left">Copyright © joshuabwarren.com 2020</div>
-                        <div class="col-lg-4 my-3 my-lg-0">
-                            <a class="btn btn-dark btn-social mx-2" href="https://github.com/JoshuaBWarren" target="_blank">
-                                <i class="fab fa-github"></i></a>
-                            <a class="btn btn-dark btn-social mx-2" href="https://www.linkedin.com/in/joshbwarren/" target="_blank">
-                                <i class="fab fa-linkedin-in fa-lg"></i></a>
-                            <a class="btn btn-dark btn-social mx-2" href="mailto:warrenjb86@live.com" target="_blank">
-                                <i class="fas fa-envelope-open fa-lg"></i></a>
-                            <a class="btn btn-dark btn-social mx-1" href="https://drive.google.com/file/d/1Hwnhw9VndFICVnxEoF9EbBupxyrQZOaF/view?usp=sharing" target="_blank">
-                                <i class="fas fa-file fa-lg"></i></a>
-                        </div>
-                    <!-- <div class="col-lg-4 text-lg-right">
-                        <a class="mr-3" href="#!">Privacy Policy</a>
-                        <a href="#!">Terms of Use</a>
-                    </div> -->
-                    </div>
-                </div>
-            </div>
-        </footer>
+      <nav aria-label="Links">
+        <a class="navlink" href="https://www.linkedin.com/in/joshbwarren/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="navlink" href="https://drive.google.com/file/d/1v5Tr-9RdTarRwIGmX9Oa_6l80rXzT_-g/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+        <a class="navlink" href="mailto:warrenjb86@live.com">Email</a>
+        <a class="navlink" href="https://github.com/JoshuaBWarren" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
 
 
-        <!-- ============================================================================================== Portfolio Modals ============================================================================================== -->
-        <!-- Modal 1: Microsoft BM -->
-        <div class="portfolio-modal modal fade" id="PathfinderModal" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="close-modal" data-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8">
-                                <div class="modal-body">
-                                    <!-- Project Details Go Here-->
-                                    <h2 class="text-uppercase">Pathfinder</h2>
-                                    <p class="item-intro text-muted">Project Exodus</p>
-                                    <img class="img-fluid d-block mx-auto" src="assets/img/insidemodalimage/MS_Power_Apps.jpg" alt="" />
-                                    <h3>Project description</h3>
-                                    <p>
-                                        Pathfinder is a Power Apps Platform based application designed to enable a single source of truth for Portfolios, Programs, Projects, and Change 
-                                        Management. Certain benefits include:
-                                            <ul>
-                                                <li>Rapid prototyping and development</li>
-                                                <li>Personalization capabilities</li>
-                                                <li>One intake point for multiple types of work</li>
-                                                <li>Portfolio view of top-level initiatives</li>
-                                                <li>Allows teams to manage their work in their tools (like Azure Dev Ops or ADO)</li>
-                                            </ul>
-                                            <br>
-                                        The goal of the project was to take all project data from multiple sources and migrate them into Pathfinder.
-                                    </p>
-                                    <h3>Problem being solved</h3>
-                                    <p>
-                                        Organization had projects and work being tracked and ran from various sources. There were significant silo's which made visibility into projects a concern for leadership.
-                                        There wasn't a, "single source of truth", where they could go to get an overview of what the status was of any given project. Some teams were using ADO, or 
-                                        Microsoft Project, or Microsoft Power Point and Excel.
-                                    </p>
-                                    <p> 
-                                        These projects are tracked and statuses gathered for use during an Monthly Business Review (MBR). Without a single source, Business Managers were forced to spend 
-                                        significant amounts of time tracking the statuses manually in whatever platform/tool they wanted.
-                                    </p>
-                                    <h3>My Role in the Project</h3>
-                                    <p>
-                                        I was the primary project manager. I created the project plan and tracked all the requirements throughout the project.
-                                    </p>
-                                    <h3>Steps to success</h3>
-                                    <p>
-                                        Project Exodus would solve this problem by migrating all of the data for all the work the organization does to a single source: Pathfinder. To be 
-                                        successful, I would need to perform the following:
-                                            <ol>
-                                                <li>Identify project data being migrated.</li>
-                                                <li>Track list of projects and update as needed.</li>
-                                                <li>Gather org requirements and manage their implementation.</li>
-                                                <li>Coordinate testing and validation of implemented requirements.</li>
-                                                <li>Communicate and train stakeholders.</li>
-                                                <li>Control and monitor data migration.</li>
-                                                <li>Verify and test to ensure all of the data was uploaded successfuly.</li>
-                                                <li>Streamline the portfolio and collect feedback.</li>
-                                            </ol>
-                                    </p>
-                                    <h3>Lessons Learned</h3>
-                                    <br>
-                                    <h5>What went well?</h5>
-                                    <p>
-                                        <ol>
-                                            <li>Learning Power Apps allowed for better bug reporting and tracking. Being able to relay accurate information to developers made resolving bugs more efficient.</li>
-                                            <li>Generating an accurate and predictable timeline was made easier by taking extra time meeting with stakeholders to more deeply understand the requirements.</li>
-                                            <li>Creation of a Standard Operating Procedure immensely cut down on basic how-to questions and allowed for self-service.</li>
-                                            <li>Implementation of Pathfinder Office Hours
-                                        </ol>
-                                    </p>
-                                    <h5>What could have gone better?</h5>
-                                    <p>
-                                        <ol>
-                                            <li>Stakeholder engagement was low due to the lack of a more active project sponsor.</li>
-                                            <li>One person from the org attended the Pathfinder Training session pre-go live.</li>
-                                            <li>Despite open and frequent communications, some members of the leadership team were unaware of the Go Live date.</li>
-                                        </ol>
-                                    </p>
-                                    <h3>Conclusion</h3>
-                                    <p>
-                                        Despite the lag at the end, implementation of Pathfinder was successful and was fully integrated into the Rhythm of Business (ROB). Identification of useful features 
-                                        continues to be implemented and I manage those integrations as well as the project data. I assign/revoke permissions to users and track bugs.
-                                    </p>
-                                        
-                                       
-                                    <div style="text-align: center;">
-                                        <ul class="list-inline">
-                                            <li>Date: August 2020 to March 2021</li>
-                                            <li>Client: Microsoft</li>
-                                            <li>Category: Business</li>
-                                        </ul>
-                                        <button class="btn btn-primary" data-dismiss="modal" type="button"><i class="fas fa-times mr-1"></i>Close Project</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Modal 2: NHO Playbook -->
-        <div class="portfolio-modal modal fade" id="NHOModal" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="close-modal" data-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8">
-                                <div class="modal-body">
-                                    <!-- Project Details Go Here-->
-                                    <h2 class="text-uppercase">NHO Playbook</h2>
-                                    <p class="item-intro text-muted">The one-stop-shop for all things NHO!</p>
-                                    <img class="img-fluid d-block mx-auto" src="assets/img/insidemodalimage/NHO Playbook/amazonnowhiring.jpg" alt="" />
-                                     <h3>Project description</h3>
-                                    <p>
+<div class="layout-4">
+  <aside class="timeline">
+    <h3>Career Timeline</h3>
 
-                                        The Global Learning and Development (GLD) New Hire Orientation (NHO) team needed a central repository for 
-                                        their entire NHO process. From the moment someone accepts an offer all the way to the three month mark, 
-                                        they required a platform that could both house and share that information. The Seattle Amazon office is the 
-                                        defacto flagship of the company's new hire orientation process and it was The GLD NHO teams goal to expand 
-                                        and share and combine knowledge.<br>
-
-                                    </p>
-                                    <h3>Problem being solved</h3>
-                                    <p>
-                                        This project had several problems that would be solved by creating a central repository:
-                                        <ul>
-                                            <li>GLD NHO team does not have a central location of information for all of their processes and tools. Many processes 
-                                            are housed by specific members of the team in silo's with very little, if any, visibility into it from others. If one 
-                                            member should move within the company, it would create </li>
-                                            <li>Outdated information is rarely updated and is usually not updated in the right place. This creates more than a few documents 
-                                            that need to be verified as current with the process owner.</li>
-                                            <li>These tools and processes are wholly unique to NHO in Seattle. The NHO experience is different depending on which 
-                                            location you onboard at. Sharing processes and tools among NHO sites would ensure a universal experience that Amazon 
-                                            consistentaly aims to improve.</li>
-                                        </ul>
-                                    </p>
-                                    <h3>My Role in the Project</h3>
-                                    <p>
-                                        I was the sole project manager for this project. My role was to interact with stakeholders, gather the required information, as 
-                                        well as research and implement the repository. 
-                                    </p>
-                                    <h3>Steps to success</h3>
-                                    <p>
-                                        This project required two things: a suitable and scalable platform as well as fully up-to-date information on all processes and 
-                                        tools. 
-                                        <ul>
-                                            <li>Gather and validate all information related to NHO and its processes and tools.</li>
-                                            <li>Create and implement standards for documentation.</li>
-                                            <li>Research and select the best platform to utulize.</li>
-                                        </ul>
-                                    </p>
-
-                                    <h3>Lessons Learned</h3>
-                                    <br>
-                                    <h5>What went well?</h5>
-                                    <p>
-                                        <ol>
-                                            <li>Team engagement</li>
-                                            <li>Support</li>
-                                        </ol>
-                                    </p>
-
-                                    <h5>What could have gone better?</h5>
-                                    <p>
-                                        <ol>
-                                            <li>More time would have allowed for more "nice to haves"</li>
-                                        </ol>
-                                    </p>
-                                    <h3>Conclusion</h3>
-                                    <p>
-                                        Overall, myself and the team was very pleased and happy with the results of the project. Many teams reached out to be included into the platform 
-                                        so as to continue to share the NHO experience with each other.
-
-                                        Here are a few screenshots of the project:
-                                        <br><br>
-                                        <div style="text-align: left;">
-                                            <p>Landing page</p>
-                                            <img class="img-fluid d-block mx-auto" src="assets/img/insidemodalimage/NHO Playbook/MainPageIcons.PNG">
-                                            <p>Categories</p>
-                                            <img class="img-fluid d-block mx-auto" src="assets/img/insidemodalimage/NHO Playbook/NHO Info.PNG">
-                                            <p>Local sites page</p>
-                                            <img class="img-fluid d-block mx-auto" src="assets/img/insidemodalimage/NHO Playbook/Localsites.PNG">
-                                            <p>Example page of information</p>
-                                            <img class="img-fluid d-block mx-auto" src="assets/img/insidemodalimage/NHO Playbook/NHOFacilitation.PNG">
-                                            <p>First landing page</p>
-                                            <img class="img-fluid d-block mx-auto" src="assets/img/insidemodalimage/NHO Playbook/First landing page.png">
-                                        </div>
-                                    </p>
-
-                                    <div style="text-align: center;">
-                                        <ul class="list-inline">
-                                            <li>Date: September 2019 to February 2020</li>
-                                            <li>Client: Amazon</li>
-                                            <li>Category: Tech</li>
-                                        </ul>
-                                        <button class="btn btn-primary" data-dismiss="modal" type="button"><i class="fas fa-times mr-1"></i>Close Project</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Modal 3: Delridge Community Program -->
-        <div class="portfolio-modal modal fade" id="DelridgeModal" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="close-modal" data-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8">
-                                <div class="modal-body">
-                                    <!-- Project Details Go Here-->
-                                    <h2 class="text-uppercase">Delridge Community Center</h2>
-                                    <p class="item-intro text-muted">Teaching our youth to code and lead!</p>
-                                    <img class="img-fluid d-block mx-auto" src="assets/img/insidemodalimage/Delridge/Delridge Community Center.jpg" alt="" />
-                                    <p>
-                                        This training program was for refugee children that was running alongside other 
-                                        programs at the Delridge Community Center. I built this program and designed it 
-                                        to teach students from ages 10 to 19 how to code, design, and lead teams of other 
-                                        students in building a web application.
-
-                                        The program would last for 8 weeks and follow this weekly schedule: 
-                                        <ul style="text-align: left;">
-                                            <li>Week 1: Introduction to HTML and CSS</li>
-                                            <li>Week 2: Continue learning HTML and CSS</li>
-                                            <li>Week 3: Introduction to an Agile Environment</li>
-                                            <li>Week 4: Form teams and begin projects</li>
-                                            <li>Week 5 - 7: Continue projects</li>
-                                            <li>Week 8: Present projects</li>
-                                        </ul>
-                                        During week 3, the students of the class were treated with a trip to the Big Fish 
-                                        Games studio. They were able to tour the building and meet the VP of Human 
-                                        Resources, Jonathan Maltos. Jonathan talked about how they believed in having fun 
-                                        while coming together to make great games. <br>
-
-                                        Next, they were met by the Game Design Manager Brannon Boren to discuss what it 
-                                        takes to be a game designer as well as some introspection into what to expect in 
-                                        school. <br><br>
-
-                                        As the program manager for the project, it was my job to create the curriculum 
-                                        and get feedback to better align it with the objectives for the program. I was 
-                                        also present to play the role as the Product Owner so that I could communicate 
-                                        to the teams what my requirements were for their projects. 
-
-                                        At he end of the program, I interviewed each student to acquire data about the 
-                                        project with the goal of improving the program for future cohorts.
-                                    </p>
-                                    <div style="text-align: center;">
-                                        <ul class="list-inline">
-                                            <li>Date: October to November 2018</li>
-                                            <li>Client: Computing Kids</li>
-                                            <li>Category: Education</li>
-                                        </ul>
-                                        <button class="btn btn-primary" data-dismiss="modal" type="button"><i class="fas fa-times mr-1"></i>Close Project</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Modal 4: 2019 CS Internship -->
-        <div class="portfolio-modal modal fade" id="InternshipModal" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="close-modal" data-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8">
-                                <div class="modal-body">
-                                    <!-- Project Details Go Here-->
-                                    <h2 class="text-uppercase">2019 Computer Science Internship</h2>
-                                    <p class="item-intro text-muted">In partnership with University of Washington - Bothell</p>
-                                    <img class="img-fluid d-block mx-auto" src="assets/img/insidemodalimage/Computing Kids/internship.jpg" alt="" />
-                                    <p>
-                                        The 2019 Computer Science Internship was working with the University of Washington - 
-                                        Bothell's Masters of Computer Science program. Students participating in our internship 
-                                        would be able to earn colleg credits through the summer. The internship was unpaid. <br><br>
-                                        
-                                        My role within the internship was the marketing for, as well as interview, candidates for the
-                                        summer program. I also helped drive and create the objectives and tasks the candidates would be 
-                                        working on. It was critical that I find the right candidates as the positions we had to 
-                                        fill were entirely dependent on the types of tasks and work to be performed. <br><br>
-
-                                        I was also put in charge of the research and acquisition of a suitable workspace that fit both 
-                                        the company budget as well as the needs of the team.
-                                    </p>
-                                    <div style="text-align: center;">
-                                        <ul class="list-inline">
-                                            <li>Date: June 2019</li>
-                                            <li>Client: Computing Kids</li>
-                                            <li>Category: Education</li>
-                                        </ul>
-                                        <button class="btn btn-primary" data-dismiss="modal" type="button"><i class="fas fa-times mr-1"></i>Close Project</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Modal 5: CK Employee Website -->
-        <div class="portfolio-modal modal fade" id="CKEmployeeWebsiteModal" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="close-modal" data-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8">
-                                <div class="modal-body">
-                                    <!-- Project Details Go Here-->
-                                    <h2 class="text-uppercase">CK Employee Website</h2>
-                                    <p class="item-intro text-muted">A more efficient and simple solution.</p>
-                                    <img class="img-fluid d-block mx-auto" src="assets/img/insidemodalimage/Computing Kids/ckemployeelogin.jpg" alt="" />
-                                    <p>My role when first hired by this company was to be the Teacher Supervisor. I was to interview, manage, 
-                                        mentor, and train teachers who go to schools in the Greater Seattle area to teach kids how to code. <br><br>
-
-                                        I immediately noticed that the employee website that teachers used to log hours and get information about 
-                                        the school they were teaching at as well as the curriculum they were teaching, was big and bulky. After 
-                                        interviewing many of my teachers, I came to discover that many teachers didn't even use the website for 
-                                        anything other than the time sheets. I was also privy to many conversations with administrators about how 
-                                        frustrated they were about the site. <br><br>
-
-                                        <img class="img-fluid d-block mx-auto" src="assets/img/insidemodalimage/Computing Kids/Teacher View Mock Up.PNG" alt="" />
-                                        After conducting many interviews with users and other stakeholders, I crafted an organized and well thought out 
-                                        plan complete with a design (above) to pitch to the owner of the company. My project was authorized soon after. <br><br>
-
-                                        From my research, ease of access was the most sought after feature for the site. Both administrators and general 
-                                        users wanted to get to where they needed to go in as few clicks as possible while also being able to get more 
-                                        information within those clicks. First thing that I did was I created a UX test that had three tasks. A user would 
-                                        take this test to complete the three tasks as I timed it. This would provide me a starting metric to test to verify 
-                                        project success. <br><br>
-
-                                        <img class="img-fluid d-block mx-auto" src="assets/img/insidemodalimage/Computing Kids/CKpopulatedcalendar.jpg" alt="" />
-                                        I created all of the Epics, User Stories, and tasks using Azure DevOps (ADO). For teachers, I changed their 
-                                        landing page to be a calendar. The calendar would then populate with that specific 
-                                        teachers classes for the month. Teachers could click onto that specific class to get more information. Whichever 
-                                        class they clicked into would present a new page that has the schools contact information, address, Point of Contact, 
-                                        as well as a space for teachers to be able to add new information such as, "Don't park in this parking lot after 5" or 
-                                        "New construction on Main street, take 2nd street to get inside.". <br><br>
-
-                                        For administrators, they were to use the same landing page they had been using before, but with a rearranging of informatin. 
-                                        All links that had nothing to do with that specific administartors rights would not be visible and all unnecessary 
-                                        files were archived. The time sheet page also added more functionality to users by giving them the ability to edit 
-                                        past entires (up to a week) and to be able to add in miles driven. <br><br>
-
-                                        During the project, I communicated heavily with users and stakeholders to keep them up-to-date on the progress as well 
-                                        as to attain feedback. After the project, the same UX test from before was conducted and each user that took the test 
-                                        showed an huge decrease in time required to complete tasks.
-
-                                    </p>
-                                    <div style="text-align: center;">
-                                        <ul class="list-inline">
-                                            <li>Date: July 2018</li>
-                                            <li>Client: Computing Kids</li>
-                                            <li>Category: Tech</li>
-                                        </ul>
-                                        <button class="btn btn-primary" data-dismiss="modal" type="button"><i class="fas fa-times mr-1"></i>Close Project</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Modal 6: How-to BC -->
-        <div class="portfolio-modal modal fade" id="BCTrainingProgramModal" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="close-modal" data-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8">
-                                <div class="modal-body">
-                                    <!-- Project Details Go Here-->
-                                    <h2 class="text-uppercase">Onsite Calibration Technican Training Program</h2>
-                                    <p class="item-intro text-muted">A "how-to" BC guide for new hires!</p>
-                                    <img class="img-fluid d-block mx-auto" src="assets/img/logos/bcgrouplogo.png" alt="" />
-                                    <p>
-                                        <b>Due to a signed agreement, I am unable to provide any pictures or screenshots of this proejct.</b><br><br>
-
-                                        When I was first hired on by BC Group International, I was taken into the Calibration Lab where I met all of the 
-                                        calibration technicians by the Service Manager. After the pleasantries, the Service Manager left and that was it. 
-                                        That was when I discovered that BC Group didn't have a formal training program for incomming new hires nor was there 
-                                        any sort of process in play that would dictate what happens when new hires arrive. Without any direction, I began 
-                                        working on a project to remedy this.<br><br>
-
-                                        I took it upon myself to begin grabbing equipment and asking the Calibartion Technicians how to work on them. This was 
-                                        the beginning of my training and I took comprehensive notes. I focused on the two main aspects of the training program 
-                                        that a new hire would need before traveling to hospital sites: the tech side and the admin side. <br><br>
-
-                                        The tech side had to do with all of the biomedical equipment a new hire might encounter while working. Anything from 
-                                        multimeters and safety analyers to defibrillator's and ESU analyers, I began to compile technical documentation to 
-                                        create standardized SOP's for new hires to use when they encounter the equipment. The SOP's also came with tech notes 
-                                        that dove into the specifications of the equipment, which resistors to turn, and when a piece of equipment was no 
-                                        longer qualified to be calibrated and needed repairs or replacement. <br><br>
-
-                                        The admin side had to do with a program called, "Alpha". This program was used by the technician to log information, 
-                                        create calibartion certificates, as well as keep an up-to-date list on the equipment a site had. Alpha was a DOS 
-                                        program and required training in order to use. <br><br>
-
-                                        I combined all of this into a training book complete with screenshotes of Alpha, SOP's, as well as a recommended 
-                                        training timeline for new hires to use. The goal of the project was to make it so that all the Service Manger had 
-                                        to do was hand them the training book and the New Hire could begin their training immediately. <br><br>
-
-                                        As a project metric, I used myself. It took me six months of teaching myself as well as getting outside aid before I 
-                                        could take a van and begin working as an Onsite Calibration Technician. A trainee was hired on and used my training 
-                                        guide and was able to complete everything and get on the road within three months, a 50% decrease.
-                                    </p>
-                                    <div style="text-align: center;">
-                                        <ul class="list-inline">
-                                            <li>Date: January 2013</li>
-                                            <li>Client: BC Group International</li>
-                                            <li>Category: Tech</li>
-                                        </ul>
-                                        <button class="btn btn-primary" data-dismiss="modal" type="button"><i class="fas fa-times mr-1"></i>Close Project</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Modal 7: GBS Antenna Replacement -->
-        <div class="portfolio-modal modal fade" id="GBSModal" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="close-modal" data-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8">
-                                <div class="modal-body">
-                                    <!-- Project Details Go Here-->
-                                    <h2 class="text-uppercase">Global Broadcast Service (GBS) Antenna Replacement</h2>
-                                    <p class="item-intro text-muted">Installation and testing of a new GRC-211 antenna</p>
-                                    <img class="img-fluid d-block mx-auto" src="assets/img/insidemodalimage/Navy/gbsantennaremoval.jpg" alt="" />
-                                    <p>
-                                        As the senior technician for my division onboard the USS Enterprise as well as one of the few techs 
-                                        onboard who was knowledgable and qualified to work on the GBS system, I played a critical role in the 
-                                        replacement, installation, and testing of a new GRC-211 antenna. <br><br>
-
-                                        During deployment, the GRC-211 antenna had been damanged within the dome. The damage was unable to be 
-                                        repaired out at sea and on closer inspection it was discovered that the damage itself was such that the 
-                                        entire antenna array needed to be replaced. <br><br>
-
-                                        I coordinated with military contractors as well as shore side work crews to coordinate the process. After 
-                                        getting the proper permissions, contractors were able to remove the old antenna array so that it could be 
-                                        lifted off the ship via crane. The company that we used to purchase the new GRC-211 array arrived and we used 
-                                        the crane to lift it up to the top of the mast while contractors, as well as my junior sailors, installed it. <br><br>
-
-                                        After installation, I lead the team and worked with contractors to test the system and ensure everything was installed 
-                                        correctly and that the entire system was functioning as it should.
-                                    </p>
-                                    <div style="text-align: center;">
-                                        <ul class="list-inline">
-                                            <li>Date: February 2015</li>
-                                            <li>Client: United States Navy</li>
-                                            <li>Category: Military</li>
-                                        </ul>
-                                        <button class="btn btn-primary" data-dismiss="modal" type="button"><i class="fas fa-times mr-1"></i>Close Project</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Modal 7: VRM Implementation -->
-        <div class="portfolio-modal modal fade" id="VRM" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="close-modal" data-dismiss="modal"><img src="assets/img/close-icon.svg" alt="Close modal" /></div>
-                    <div class="container">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8">
-                                <div class="modal-body">
-                                    <!-- Project Details Go Here-->
-                                    <h2 class="text-uppercase">VRM Implementation</h2>
-                                    <p class="item-intro text-muted">Updating and enhancing the Vendor Risk process!</p>
-                                    <img class="img-fluid d-block mx-auto" src="assets/img/insidemodalimage/lululemon/servicenow.jpg" alt="" />
-                                     <h3>Project description</h3>
-                                    <p>
-
-                                        To implement and enhance an end-to-end vendor risk management system complete with full automation, dashboards and reporting, as well as 
-                                        integrations with other ServiceNow modules. We would use a Vendor team to come in and do the build for us and our internal lululemon team 
-                                        would provide support and enhancements after completion.<br>
-
-                                    </p>
-                                    <h3>Problem being solved</h3>
-                                    <p>
-                                        This project came about as a way of dealing with several pain points:
-                                        <ul>
-                                            <li>Unable to track vendors who had rolled off or if they were still active and engaged with lululemon</li>
-                                            <li>Not easy to track re-assessments of vendors after a year or if their scope had changed</li>
-                                            <li>Historical information either didn't exist or was populated in Excel files</li>
-                                        </ul>
-                                    </p>
-                                    <h3>My Role in the Project</h3>
-                                    <p>
-                                        I worked as the business SME where my job was to ensure our requirements were being met as well as to answer questions as to how things should look 
-                                        and operate. 
-                                    </p>
-                                    <h3>Challenges</h3>
-                                    <p>
-                                        There was immediate challenges from the get-go. I had started the project in November of 2021 and I was a little over a month into the company. Combined with 
-                                        misalignment, holidays, and stakeholder confusion, the project took a lot to get across the finish line. Here is a list of some of the challenges faced:
-                                        <ul>
-                                            <li>Risk Management team not involved with vendor discussions on the project causing misalignment</li>
-                                            <li>Holiday season (Thanksgiving, Christmas, and New Years), meant that many key stakeholders would not be available</li>
-                                            <li>The vendor we hired had a very short time to implement a huge amount of work thus reducing our MVP into one that was not ideal</li>
-                                            <li>Many of the features we requested could not be implemented due to limitations of the system</li>
-                                            <li>Various requirements requested were descoped without the knowledge of Risk Management until after they started</li>
-                                            <li>No design document or process flow chart completed in the beginning of the project; finally completed after the work was complete</li>
-                                        </ul>
-                                    </p>
-                                    <h3>Steps to success</h3>
-                                    <p>
-                                        Once the key challenges had been identified, the project went smoother and required the following:
-                                        <ul>
-                                            <li>Stakeholder re-alignment on requirements</li>
-                                            <li>Bringing the original requirements back to the table</li>
-                                            <li>Comprehensive status reports and issuet racking.</li>
-                                        </ul>
-                                    </p>
-                                    
-
-                                    <h3>Lessons Learned</h3>
-                                    <br>
-                                    <h5>What went well?</h5>
-                                    <p>
-                                        <ol>
-                                            <li>Team cohesion</li>
-                                            <li>Open communications and weekly reporting</li>
-                                            <li>Aligned expectations</li>
-                                        </ol>
-                                    </p>
-
-                                    <h5>What could have gone better?</h5>
-                                    <p>
-                                        <ol>
-                                            <li>Bringing in the appropriate stakeholders in the beginning would have prevented the majority of the problems</li>
-                                            <li>A better project plan</li>
-                                            <li>Stakeholder engagement</li>
-                                        </ol>
-                                    </p>
-                                    <h3>Conclusion</h3>
-                                    <p>
-                                        This is perhaps the most I've ever learned about project management from a project. There were so many challenges and pitfalls. Tempers were flared 
-                                        and expectations were smashed to pieces in what was supposed to be the delivery of an end-to-end, robust, and fully automatic platform. Instead what 
-                                        we got was basically a "lift and shift" of our current process from one platform to another. 
-
-                                        Granted, this new platform is much better and still address a lot of pain points, but it isn't the bright and shiny system we had originally requested.
-                                    </p>
-
-                                    <div style="text-align: center;">
-                                        <ul class="list-inline">
-                                            <li>Date: November 2021 to January 2022</li>
-                                            <li>Client: lululemon</li>
-                                            <li>Category: Tech</li>
-                                        </ul>
-                                        <button class="btn btn-primary" data-dismiss="modal" type="button"><i class="fas fa-times mr-1"></i>Close Project</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Bootstrap core JS-->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.bundle.min.js"></script>
-        <!-- Third party plugin JS-->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
-        <!-- Contact form JS-->
-        <script src="assets/mail/jqBootstrapValidation.js"></script>
-        <script src="assets/mail/contact_me.js"></script>
-        <!-- Core theme JS-->
-        <script src="js/scripts.js"></script>
+    <div class="timeline-item active">
+      <span class="year">May 2022-Current</span><br>
+      <span class="p">Leviathan Security Group, Inc.</span>
+      <p>Senior Program Manager — Cybersecurity</p>
+    </div>
+    <div class="timeline-item">
+      <span class="year">OCT 2021–APR 2022</span><br>
+      <span class="p">lululemon</span>
+      <p>Cybersecurity Project Manager</p>
+    </div>
+    <div class="timeline-item">
+      <span class="year">JUN 2020–OCT 2021</span><br>
+      <span class="p">Microsoft</span>
+      <p>Project Manager</p>
+    </div>
+    <div class="timeline-item">
+      <span class="year">SEP 2019–FEB 2020</span><br>
+      <span class="p">Amazon</span>
+      <p>Project Manager</p>
+    </div>
+    <div class="timeline-item">
+      <span class="year">JUN 2018–JUL 2019</span><br>
+      <span class="p">Computing Kids</span>
+      <p>Project Manager</p>
     </div>
 
-        <!-- ============================================================================================== ABOUT ME SECTION ============================================================================================== -->
+<!-- Certifications / Signal-style panel -->
+<div class="cert-panel" aria-label="Certifications panel">
+  <div class="cert-title">Credentials</div>
 
-        <div id="Page2" style="display:none">
-            <button class="aboutme2" a href="#" onclick="return show('Page1','Page2');">Portfolio</button>
-            
-            <div class="findme" style="float: right;" >
-            <br>
-            <div class="text-xl-right">
-                <a class="btn btn-dark btn-social mx-1" href="https://github.com/JoshuaBWarren" target="_blank">
-                    <i class="fab fa-github fa-lg"></i></a>
-                <a class="btn btn-dark btn-social mx-1" href="https://www.linkedin.com/in/joshbwarren/" target="_blank">
-                    <i class="fab fa-linkedin-in fa-lg"></i></a>
-                <a class="btn btn-dark btn-social mx-1" href="mailto:warrenjb86@live.com" target="_blank">
-                    <i class="fas fa-envelope-open fa-lg"></i></a>
-                <a class="btn btn-dark btn-social mx-1" href="https://drive.google.com/file/d/1Hwnhw9VndFICVnxEoF9EbBupxyrQZOaF/view?usp=sharing" target="_blank">
-                    <i class="fas fa-file fa-lg"></i></a>
-            </div>
-        </div>
+  <pre class="cert-terminal"><span class="p">$</span> cert list
+<span class="cert-strong">PMP</span>  • Project Management Professional
+<span class="cert-strong">CSM</span>  • Certified ScrumMaster
 
+<span class="p">$</span> status
+<span class="cert-live">ACTIVE</span></pre>
 
+  <!-- Optional: link these wherever you want (Credly, LinkedIn, PDF, etc.) -->
+  <div class="cert-actions">
+    <span class="cert-cta" aria-label="Credentials listed above">PMP · CSM</span>
+  </div>
 
+  <div class="cert-hint">Tip: yes, I own way too many spreadsheets.</div>
+</div>
 
+  </aside> 
+
+  <main class="main-content">
+    <section class="window">
+      <div class="bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <div class="bar-title">secure-shell</div>
       </div>
-    </body>
-</html>
+
+      <div class="body">
+        <div class="line"><span class="p">$</span> whoami</div>
+        <div class="out">Joshua Warren</div>
+
+        <div class="line"><span class="p">$</span> title</div>
+        <div class="out">Senior Program Manager — Cybersecurity</div>
+
+        <div class="line"><span class="p">$</span> focus</div>
+        <div class="out">Program execution • stakeholder alignment • KPI reporting</div>
+
+        <div class="line"><span class="p">$</span> open</div>
+        <div class="out pills">
+          <a class="pill" href="programming.html">PROGRAMMING</a>
+          <a class="pill" href="leathercraft.html">LEATHERCRAFT</a>
+          <a class="pill" href="projects.html">PROJECTS</a>
+          <span class="pill disabled" title="Coming later">fitness (next January)</span>
+        </div>
+      </div>
+    </section>
+
+<!-- =========================
+     1) WHAT I DO
+     ========================= -->
+<section class="section" id="what-i-do" aria-labelledby="what-i-do-title">
+<h2 class="section-title" id="what-i-do-title">What I Do</h2>
+
+<p class="section-lede">
+  I lead cybersecurity programs that require coordination across engineering, security, product, and leadership.
+  My focus is building operational visibility through data—creating KPIs, dashboards, and reporting that help
+  leadership understand program health, delivery risk, and execution progress in real time.
+</p>
+
+<ul class="bullets">
+  <li>Own and operate cybersecurity programs that deliver assessments, testing, and security initiatives at scale</li>
+  <li>Build program data models and KPI frameworks that translate complex security work into clear leadership visibility</li>
+  <li>Lead teams performing compliance assessments (including ISO readiness) and offensive security engagements such as red teaming</li>
+  <li>Establish operating cadence, reporting, and escalation paths that keep large cross-functional programs aligned and predictable</li>
+</ul>
+</section>
+
+
+<!-- =========================
+     2) HOW I RUN PROGRAMS
+     "Table" layout: two columns per row
+     ========================= 
+<section class="section" id="how-i-run-programs" aria-labelledby="how-i-run-programs-title">
+  <h2 class="section-title" id="how-i-run-programs-title">How I Run Programs</h2>
+
+  <p class="section-lede">
+    I treat programs like systems: define the rules, create visibility, and maintain a cadence that keeps execution
+    moving even when priorities shift.
+  </p>
+
+  <div class="program-table" role="table" aria-label="How I run programs">
+    <div class="program-row" role="row">
+      <div class="program-key" role="cell">Clarity First</div>
+      <div class="program-val" role="cell">
+        Align scope, success criteria, constraints, and ownership early—before execution begins.
+      </div>
+    </div>
+
+    <div class="program-row" role="row">
+      <div class="program-key" role="cell">Execution Visibility</div>
+      <div class="program-val" role="cell">
+        Keep status signals clean: milestones, risks, dependencies, and crisp definitions of “done.”
+      </div>
+    </div>
+
+    <div class="program-row" role="row">
+      <div class="program-key" role="cell">Stakeholder Alignment</div>
+      <div class="program-val" role="cell">
+        Maintain decision velocity with concise updates, clear asks, and an escalation path that unblocks teams.
+      </div>
+    </div>
+
+    <div class="program-row" role="row">
+      <div class="program-key" role="cell">Operational Rhythm</div>
+      <div class="program-val" role="cell">
+        Run a consistent cadence from intake → planning → execution → review → continuous improvement.
+      </div>
+    </div>
+  </div>
+</section>
+
+-->
+
+<!-- =========================
+     3) PROGRAM INTELLIGENCE
+     ========================= 
+<section class="section" id="program-intelligence" aria-labelledby="program-intelligence-title">
+  <h2 class="section-title" id="program-intelligence-title">Program Intelligence</h2>
+
+  <p class="section-lede">
+    Security programs fail when leaders lack visibility. I use analytics (including Power BI) to turn raw operational data
+    into reporting that drives decisions.
+  </p>
+
+  <div class="kpi-block">
+    <h3 class="kpi-title">Metrics I commonly track</h3>
+
+    <ul class="kpi-list">
+      <li><strong>Proposal Turnaround Time</strong> — time from request received to proposal sent</li>
+      <li><strong>Project Throughput</strong> — received vs. completed work over time</li>
+      <li><strong>Average Project Duration</strong> — kickoff to completion, trendline over quarters</li>
+      <li><strong>Scope Change / Delay Rate</strong> — where churn or readiness gaps impact delivery</li>
+      <li><strong>Quarterly Containment</strong> — projects that start and finish within the same quarter</li>
+      <li><strong>Revenue Realization</strong> — completion aligned with revenue capture (where applicable)</li>
+    </ul>
+
+    <p class="kpi-note">
+      <em>Note:</em> Any examples shared here will be anonymized and/or demonstrated with mock data to protect sensitive details.
+    </p>
+  </div>
+</section>
+-->
+
+  </main>
+</div>
