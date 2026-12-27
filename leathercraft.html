@@ -1,369 +1,157 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Leathercraft | Joshua Warren</title>
-  <link rel="stylesheet" href="style.css" />
-
-  <!-- Page-specific CSS (kept small + matches your theme) -->
-  <style>
-    /* Page wrapper */
-    .page {
-      margin-top: 14px;
-    }
-
-    /* Mini terminal header for the page */
-    .page-terminal {
-      border: 1px solid var(--line);
-      background: rgba(7,17,32,.72);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 30px 90px rgba(0,0,0,.45);
-    }
-    .page-terminal .bar {
-      display:flex; align-items:center; gap:8px;
-      padding:10px 12px;
-      border-bottom:1px solid var(--line);
-      background: rgba(255,255,255,.03);
-    }
-    .page-terminal .dot{width:10px;height:10px;border-radius:999px;background: rgba(255,255,255,.22)}
-    .page-terminal .bar-title{
-      margin-left:8px; color:var(--muted); font-size:12px;
-      letter-spacing:.08em; text-transform:uppercase;
-    }
-    .page-terminal .body { padding: 18px 18px 22px; }
-
-    /* Callouts / cyber accents */
-    .callout {
-      border: 1px solid rgba(255,255,255,.08);
-      background: rgba(255,255,255,.02);
-      border-radius: 16px;
-      padding: 14px;
-      margin-top: 14px;
-    }
-
-    .callout-title {
-      margin: 0 0 10px;
-      font-size: 12px;
-      letter-spacing: .10em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .telemetry {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .telemetry .row {
-      display:flex;
-      justify-content:space-between;
-      gap:10px;
-      padding: 10px 12px;
-      border: 1px solid rgba(255,255,255,.08);
-      background: rgba(255,255,255,.02);
-      border-radius: 14px;
-      font-size: 12px;
-      color: rgba(229,231,235,.86);
-    }
-    .tag-ok { color: rgba(34,197,94,.95); font-weight: 900; }
-    .tag-cy { color: rgba(56,189,248,.95); font-weight: 900; }
-
-    /* Gallery grid */
-    .gallery {
-      margin-top: 14px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    .thumb {
-      border: 1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.02);
-      border-radius: 16px;
-      overflow: hidden;
-      cursor: pointer;
-      position: relative;
-      transition: transform .12s ease, border-color .12s ease, background .12s ease;
-    }
-    .thumb:hover {
-      transform: translateY(-2px);
-      border-color: rgba(56,189,248,.35);
-      background: rgba(56,189,248,.06);
-    }
-    .thumb img {
-      display: block;
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-    }
-    .thumb .cap {
-      padding: 10px 12px;
-      font-size: 12px;
-      color: rgba(229,231,235,.86);
-      border-top: 1px solid rgba(255,255,255,.08);
-    }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,.75);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      z-index: 9999;
-    }
-    .lightbox.open { display: flex; }
-
-    .lightbox-card {
-      width: min(1100px, 100%);
-      border: 1px solid rgba(255,255,255,.14);
-      background: rgba(7,17,32,.92);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 40px 140px rgba(0,0,0,.65);
-    }
-
-    .lightbox-top {
-      display:flex; align-items:center; justify-content:space-between;
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.03);
-    }
-    .lightbox-title {
-      font-size: 12px;
-      letter-spacing: .10em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .close {
-      border: 1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.04);
-      color: rgba(229,231,235,.9);
-      border-radius: 12px;
-      padding: 8px 10px;
-      cursor: pointer;
-      font: inherit;
-    }
-    .close:hover { border-color: rgba(56,189,248,.35); background: rgba(56,189,248,.08); }
-
-    .lightbox-img {
-      display:block;
-      width: 100%;
-      height: auto;
-      max-height: 78vh;
-      object-fit: contain;
-      background: rgba(0,0,0,.25);
-    }
-    .lightbox-meta {
-      padding: 12px 14px;
-      border-top: 1px solid rgba(255,255,255,.10);
-      color: rgba(229,231,235,.86);
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    /* Responsive */
-    @media (max-width: 1100px){
-      .gallery { grid-template-columns: repeat(2, 1fr); }
-      .thumb img { height: 200px; }
-    }
-    @media (max-width: 700px){
-      .gallery { grid-template-columns: 1fr; }
-      .thumb img { height: 220px; }
-      .telemetry { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Joshua Warren's leathercraft portfolio: hand-carved leather, stitching, and finished pieces.">
+<title>Leathercraft | Joshua Warren</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* LEATHERCRAFT — workshop editorial layout, deliberately distinct from home */
+:root { --hide: #d0a879; --hide-muted: rgba(208,168,121,.18); }
+.lc-shell { margin-top: 16px; }
+.lc-hero { position:relative; overflow:hidden; padding: clamp(26px,5vw,54px); border:1px solid rgba(208,168,121,.25); border-radius: 24px;
+  background: radial-gradient(700px 380px at 88% 12%,rgba(208,168,121,.13),transparent 70%),linear-gradient(135deg,#14202a,#0b121b 75%); }
+.lc-hero:before { content:""; position:absolute; width:290px; height:290px; border:1px solid rgba(208,168,121,.16); border-radius:50%; right:-90px; top:-120px; box-shadow:0 0 0 48px rgba(208,168,121,.025),0 0 0 96px rgba(208,168,121,.018); pointer-events:none; }
+.lc-eyebrow { color:var(--hide); font:700 11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.19em; text-transform:uppercase; }
+.lc-hero h2 { margin:14px 0 16px; max-width:740px; font-size:clamp(30px,5vw,54px); font-weight:720; letter-spacing:-.04em; line-height:1.08; }
+.lc-hero h2 em { font-style:normal; color:var(--hide); }
+.lc-hero p { max-width:640px; margin:0; color:var(--muted); line-height:1.7; font-size:15px; }
+.lc-hero-bottom { display:flex; align-items:center; flex-wrap:wrap; gap:14px; margin-top:28px; }
+.lc-chip { display:inline-flex; align-items:center; gap:8px; color:rgba(255,255,255,.82); font-size:12px; letter-spacing:.03em; border:1px solid rgba(208,168,121,.22); padding:9px 13px; border-radius:100px; background:rgba(208,168,121,.055); }
+.lc-chip::before { content:""; width:6px; height:6px; background:var(--hide); border-radius:50%; }
+.lc-instagram { display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:12px; background:var(--hide); color:#18202a; font-size:13px; font-weight:750; transition:transform .15s,background .15s; }
+.lc-instagram:hover { transform:translateY(-2px); background:#e2bd90; }
+.lc-story { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(230px,.7fr); gap:clamp(18px,4vw,52px); margin-top:48px; align-items:start; }
+.lc-section-label { color:var(--hide); font:700 11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.16em; text-transform:uppercase; }
+.lc-story h2,.lc-gallery-head h2 { font-size:clamp(25px,3.5vw,36px); letter-spacing:-.035em; margin:10px 0 20px; }
+.lc-story p { color:rgba(255,255,255,.75); line-height:1.85; margin:0 0 17px; font-size:14px; }
+.lc-notes { padding:22px; border:1px solid rgba(208,168,121,.19); border-radius:19px; background:linear-gradient(160deg,rgba(208,168,121,.07),rgba(255,255,255,.02)); }
+.lc-notes h3 { margin:0 0 19px; font-size:12px; text-transform:uppercase; letter-spacing:.15em; color:var(--hide); }
+.lc-note { display:grid; grid-template-columns:24px 1fr; gap:12px; padding:14px 0; border-top:1px solid rgba(255,255,255,.1); }
+.lc-note .num { color:var(--hide); font:700 12px ui-monospace,monospace; }
+.lc-note strong { display:block; font-size:13px; margin-bottom:5px; }
+.lc-note span:last-child { color:var(--muted); font-size:12px; line-height:1.55; }
+.lc-quote { margin:18px 0 0; padding-top:16px; border-top:1px solid rgba(255,255,255,.1); font-style:italic; color:rgba(255,255,255,.67); line-height:1.6; font-size:13px; }
+.lc-gallery-area { margin-top:48px; padding-top:30px; border-top:1px solid rgba(255,255,255,.12); }
+.lc-gallery-head { display:flex; justify-content:space-between; align-items:end; gap:18px; flex-wrap:wrap; }
+.lc-gallery-head h2 { margin-bottom:0; }
+.lc-gallery-head p { max-width:420px; margin:0 0 4px; color:var(--muted); font-size:13px; line-height:1.6; }
+.gallery { margin-top:22px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.thumb { border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.025); border-radius:17px; overflow:hidden; cursor:pointer; padding:0; text-align:left; color:inherit; transition:transform .15s,border-color .15s,background .15s; }
+.thumb:hover,.thumb:focus-visible { transform:translateY(-3px); border-color:rgba(208,168,121,.55); background:rgba(208,168,121,.06); outline:none; }
+.thumb img { display:block; width:100%; height:230px; object-fit:cover; }
+.thumb .cap { padding:14px; border-top:1px solid rgba(255,255,255,.09); min-height:76px; }
+.thumb .cap h3 { margin:0; font-size:13px; font-weight:600; line-height:1.5; }
+/* Preserve multi-angle photo gallery functionality */
+.lightbox { position:fixed; inset:0; background:rgba(0,0,0,.80); display:none; align-items:center; justify-content:center; padding:24px; z-index:9999; }
+.lightbox.open { display:flex; }
+.lightbox-card { width:min(1100px,100%); max-height:96vh; overflow:auto; border:1px solid rgba(255,255,255,.14); background:#0b1421; border-radius:18px; box-shadow:0 40px 140px rgba(0,0,0,.65); }
+.lightbox-top { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; border-bottom:1px solid rgba(255,255,255,.10); background:rgba(255,255,255,.03); }
+.lightbox-title { color:var(--muted); font-size:12px; letter-spacing:.10em; text-transform:uppercase; }
+.close { border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.04); color:rgba(255,255,255,.9); border-radius:12px; padding:8px 10px; cursor:pointer; font:inherit; }
+.close:hover { border-color:rgba(208,168,121,.5); }
+.lightbox-img { display:block; width:100%; max-height:65vh; object-fit:contain; background:rgba(0,0,0,.25); }
+.lightbox-meta { padding:12px 14px; border-top:1px solid rgba(255,255,255,.1); color:rgba(255,255,255,.85); font-size:13px; line-height:1.5; }
+@media (max-width:850px) { .lc-story { grid-template-columns:1fr; } .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:560px) { .gallery { grid-template-columns:1fr; } .thumb img { height:240px; } .lc-hero { padding:26px; } .lightbox { padding:10px; } }
+</style>
 </head>
-
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <h1>Leathercraft</h1>
-        <div class="sub">Handmade goods — skill-building, progress logs, and finished builds.</div>
-      </div>
-
-      <nav aria-label="Site">
-        <a class="navlink" href="index.html">Home</a>
-        <a class="navlink" href="programming.html">Programming</a>
-        <a class="navlink active" href="leathercraft.html">Leathercraft</a>
-        <a class="navlink" href="https://www.linkedin.com/in/joshbwarren/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="navlink" href="https://drive.google.com/file/d/1V4JeI61vq5MIqZbWX5obp0vb2GxOid22/view" target="_blank" rel="noopener">Resume</a>
-        <a class="navlink" href="mailto:warrenjb86@live.com">Email</a>
-      </nav>
-    </header>
-
-  <div class="layout-4 page">
-    <!-- Left sidebar: keep it cyber + relevant -->
-    <aside class="timeline">
-      <h3>Workbench Status</h3>
-
-      <div class="timeline-item active">
-        <span class="year">Current</span>
-        <p><strong>Leathercraft</strong></p>
-        <p>Manual builds • no automation</p>
-      </div>
-
-      <div class="timeline-item">
-        <span class="year">Focus</span>
-        <p><strong>Consistency</strong></p>
-        <p>Edges • stitching • damage control</p>
-      </div>
-
-      <div class="timeline-item">
-        <span class="year">Ops Note</span>
-        <p><strong>Quality Gate</strong></p>
-        <p>If it looks intentional, ship it</p>
-      </div>
-      <!-- Instagram / Signal Source panel -->
-<div class="ig-panel" aria-label="Instagram link panel">
-  <div class="ig-title">Signal Source</div>
-
-  <pre class="ig-terminal"><span class="p">$</span> channel
-<span class="ig-strong">instagram</span>
-
-<span class="p">$</span> content
-$$$ worth of mistakes • carving progress • occasional success
-
-<span class="p">$</span> status
-<span class="ig-live">LIVE</span></pre>
-
-  <a class="ig-cta" href="https://www.instagram.com/almightyleathers/" target="_blank" rel="noopener">
-    Open feed →
-  </a>
-
-  <div class="ig-hint">Tip: leathercraft has no ctrl+z.</div>
+<div class="wrap">
+<header>
+<div class="brand"><h1>Leathercraft</h1><div class="sub">Handmade goods, carving practice, and pieces built to last.</div></div>
+<nav aria-label="Site">
+<a class="navlink" href="index.html">HOME</a>
+<a class="navlink" href="programming.html">PROGRAMMING</a>
+<a class="navlink active" href="leathercraft.html">LEATHERCRAFT</a>
+<a class="navlink" href="projects.html">PROJECTS</a>
+<a class="navlink" href="https://www.linkedin.com/in/joshbwarren/" rel="noopener" target="_blank">LINKEDIN</a>
+<a class="navlink" href="https://drive.google.com/file/d/1v5Tr-9RdTarRwIGmX9Oa_6l80rXzT_-g/view?usp=sharing" rel="noopener" target="_blank">RESUME</a>
+<a class="navlink" href="mailto:warrenjb86@live.com">EMAIL</a>
+</nav>
+</header>
+<main class="lc-shell">
+<section class="lc-hero" aria-labelledby="workshop-title">
+<div class="lc-eyebrow">Off the clock / On the workbench</div>
+<h2 id="workshop-title">Less screen time.<br><em>More saddle stitching.</em></h2>
+<p>Most of my day happens in the digital world. This is the opposite: leather, sharp tools, patient hands, and the satisfaction of making something tangible.</p>
+<div class="lc-hero-bottom">
+<a class="lc-instagram" href="https://www.instagram.com/almightyleathers/" target="_blank" rel="noopener noreferrer">View the workshop on Instagram ↗</a>
+<span class="lc-chip">Handmade, not automated</span>
+<span class="lc-chip">Undo button unavailable</span>
 </div>
-    </aside>
-
-    <main class="main-content">
-      <!-- Mini terminal header -->
-      <section class="page-terminal">
-        <div class="bar">
-          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          <div class="bar-title">leathercraft :: portfolio</div>
-        </div>
-
-        <div class="body">
-          <div class="line"><span class="p">$</span> mission</div>
-          <div class="out">Build durable, clean pieces — and document progress like an engineer.</div>
-
-          <div class="line"><span class="p">$</span> notes</div>
-          <div class="out">Hand tools, patience, repetition. Small improvements every project.</div>
-        </div>
-      </section>
-
-      <!-- 1) Journey -->
-      <section class="section" id="journey" aria-labelledby="journey-title">
-        <h2 class="section-title" id="journey-title">My Journey</h2>
-        <p class="section-lede">
-          <!-- Replace with your real story -->
-          By day I work in cybersecurity, spending most of my time behind a computer. Leathercraft became the perfect counterbalance to that world. 
-          There’s something deeply satisfying about stepping away from the digital and working with my hands—cutting, stitching, and shaping something tangible. 
-          While I enjoy assembling a piece from start to finish, what I love most is leather carving. Using stamping and cutting tools to bring patterns and designs to 
-          life allows me to create pieces that are truly unique. Each project is made with the intention that it will not only be used, but that it will age well and last for generations.
-<br><br>
-          Leather has a character that manufactured materials simply don’t have. The small imperfections in a hide—the subtle marks, 
-          variations in grain, and natural scars—are part of the story of the material, and I make a point to preserve them whenever possible. They give each 
-          piece its own identity. My journey into leathercraft has been slow and methodical, learning the fundamentals and taking the time to understand the material 
-          rather than rushing the process. For me, the craft is as much about patience and respect for the leather as it is about the finished product.
-        </p>
-
-        <div class="callout">
-          <div class="callout-title">Shop Telemetry</div>
-          <div class="telemetry">
-            <div class="row"><span>Build cadence</span><span class="tag-ok">Weekly</span></div>
-            <div class="row"><span>QA mindset</span><span class="tag-cy">High</span></div>
-            <div class="row"><span>Failure budget</span><span class="tag-cy">Accepted</span></div>
-            <div class="row"><span>Outcome</span><span class="tag-ok">Craftsmanship</span></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2) Gallery -->
-      <section class="section" id="gallery" aria-labelledby="gallery-title">
-        <h2 class="section-title" id="gallery-title">Gallery</h2>
-        <p class="section-lede">
-          Click any photo to open a larger view. I’ll keep adding projects as they’re completed.
-        </p>
-
-        <div class="gallery" aria-label="Leathercraft photo gallery">
-          <!-- Replace src + captions -->
-          <button class="thumb" type="button" 
-              data-caption="Passport Wallet — 3-4 oz veg-tan, baby green dragons" 
-              data-images="images/greendragons/babygreendragons1.jpg,images/greendragons/babygreendragons2.jpg,images/greendragons/babygreendragons3.jpg,images/greendragons/babygreendragons4.jpg">
-            <img src="images/greendragons/babygreendragons1.jpg">
-            <div class="cap"><h3>Passport Wallet — 3-4 oz veg-tan, baby green dragons</h3></div>
-          </button>
-
-          <button class="thumb" type="button" 
-              data-caption="Dragon Viking Bag — 3-4 oz veg-tan" 
-              data-images="images/vikinggauntlet/vikinggauntletcarving.jpg, images/vikinggauntlet/vikinggauntletdye.jpg, 
+</section>
+<section class="lc-story" aria-labelledby="journey-title">
+<div>
+<div class="lc-section-label">01 / The story</div>
+<h2 id="journey-title">My journey in leathercraft</h2>
+<p>By day I work in cybersecurity, spending most of my time behind a computer. Leathercraft became the perfect counterbalance to that world. There’s something deeply satisfying about stepping away from the digital and working with my hands—cutting, stitching, and shaping something tangible.</p>
+<p>While I enjoy assembling a piece from start to finish, what I love most is leather carving. Using stamping and cutting tools to bring patterns and designs to life allows me to create pieces that are truly unique. Each project is made with the intention that it will not only be used, but that it will age well and last for generations.</p>
+<p>Leather has a character that manufactured materials simply don’t have. The small imperfections in a hide—the subtle marks, variations in grain, and natural scars—are part of the story of the material, and I make a point to preserve them whenever possible. They give each piece its own identity.</p>
+<p>My journey into leathercraft has been slow and methodical, learning the fundamentals and taking the time to understand the material rather than rushing the process. For me, the craft is as much about patience and respect for the leather as it is about the finished product.</p>
+</div>
+<aside class="lc-notes" aria-label="Workshop notes">
+<h3>Workbench notes</h3>
+<div class="lc-note"><span class="num">01</span><div><strong>Carve the details</strong><span>Patterns, texture, and character brought out by hand.</span></div></div>
+<div class="lc-note"><span class="num">02</span><div><strong>Trust the process</strong><span>Cut, shape, stitch, finish. Refine with every project.</span></div></div>
+<div class="lc-note"><span class="num">03</span><div><strong>Build for the long haul</strong><span>Useful pieces that look better with age.</span></div></div>
+<p class="lc-quote">“Measure twice, cut once. Then spend another hour wondering whether you measured correctly.”</p>
+</aside>
+</section>
+<section class="lc-gallery-area" id="gallery" aria-labelledby="gallery-title">
+<div class="lc-gallery-head"><div><div class="lc-section-label">02 / Finished work</div><h2 id="gallery-title">From the workbench</h2></div><p>A small collection of finished pieces and experiments. Select any photo to explore the other angles.</p></div>
+<div aria-label="Leathercraft photo gallery" class="gallery">
+<!-- Replace src + captions -->
+<button class="thumb" data-caption="Passport Wallet — 3-4 oz veg-tan, baby green dragons" data-images="images/greendragons/babygreendragons1.jpg,images/greendragons/babygreendragons2.jpg,images/greendragons/babygreendragons3.jpg,images/greendragons/babygreendragons4.jpg" type="button">
+<img src="images/greendragons/babygreendragons1.jpg"/>
+<div class="cap"><h3>Passport Wallet — 3-4 oz veg-tan, baby green dragons</h3></div>
+</button>
+<button class="thumb" data-caption="Dragon Viking Bag — 3-4 oz veg-tan" data-images="images/vikinggauntlet/vikinggauntletcarving.jpg, images/vikinggauntlet/vikinggauntletdye.jpg, 
               images/vikinggauntlet/vikinggauntletassembled.jpg, images/vikinggauntlet/vikinggauntletcomplete1.jpg, images/vikinggauntlet/vikinggauntletcomplete2.jpg,
-              images/vikinggauntlet/vikinggauntletcomplete3.jpg, images/vikinggauntlet/vikinggauntletcomplete4.jpg">
-            <img src="images/vikinggauntlet/vikinggauntletcomplete1.jpg">
-            <div class="cap"><h3>Dragon Viking Bag — 3-4 oz veg-tan</h3></div>
-          </button>
-
-          <button class="thumb" type="button" 
-              data-caption="Dragon Viking Bag — 3-4 oz veg-tan" 
-              data-images="images/dragonvikingbag/dragonvikingbagcomplete1.jpg, images/dragonvikingbag/dragonvikingbagcomplete2.jpg, 
+              images/vikinggauntlet/vikinggauntletcomplete3.jpg, images/vikinggauntlet/vikinggauntletcomplete4.jpg" type="button">
+<img src="images/vikinggauntlet/vikinggauntletcomplete1.jpg"/>
+<div class="cap"><h3>Dragon Viking Bag — 3-4 oz veg-tan</h3></div>
+</button>
+<button class="thumb" data-caption="Dragon Viking Bag — 3-4 oz veg-tan" data-images="images/dragonvikingbag/dragonvikingbagcomplete1.jpg, images/dragonvikingbag/dragonvikingbagcomplete2.jpg, 
               images/dragonvikingbag/dragonvikingbagcomplete3.jpg, images/dragonvikingbag/dragonvikingbagcarving1.jpg, 
               images/dragonvikingbag/dragonvikingbagcarving2.jpg, images/dragonvikingbag/dragonvikingfinishdye.jpg, 
-              images/dragonvikingbag/dragonvikingbagpreassemble.jpg">
-            <img src="images/dragonvikingbag/dragonvikingbagcomplete1.jpg">
-            <div class="cap"><h3>Dragon Viking Bag — 3-4 oz veg-tan</h3></div>
-          </button>
-
-          <button class="thumb" type="button" 
-              data-caption="Viking War belt — 6-8 oz veg-tan with a 8 oz lativa" 
-              data-images="images/vikingwarbelt/carvedwarbelt1.jpg, images/vikingwarbelt/carvedwarbelt2.jpg, images/vikingwarbelt/completedwarbelt.jpg">
-            <img src="images/vikingwarbelt/completedwarbelt.jpg">
-            <div class="cap"><h3>Viking War belt — 6-8 oz veg-tan with a 8 oz lativa</h3></div>
-          </button>
-
-          <button class="thumb" type="button" 
-              data-caption="First Wallet — various leather" 
-              data-images="images/firstproject/firstwallet1.jpg,images/firstproject/firstwallet2.jpg,images/firstproject/firstwallet3.jpg">
-            <img src="images/firstproject/firstwallet1.jpg">
-            <div class="cap">
-              <h3>First project/wallet — various leather</h3>
-            </div>
-
-          </button>
-        </div>
-      </section>
-    </main>
-  </div>
-
- <!-- Lightbox -->
-<div class="lightbox" id="lightbox" aria-hidden="true">
-  <div class="lightbox-card" role="dialog" aria-modal="true" aria-label="Image viewer">
-    <div class="lightbox-top">
-      <div class="lightbox-title">
-        image preview <span id="lbCount" style="opacity:.7; margin-left:10px;"></span>
-      </div>
-
-      <div style="display:flex; gap:10px; align-items:center;">
-        <button class="close" type="button" id="lbPrev" aria-label="Previous image">◀</button>
-        <button class="close" type="button" id="lbNext" aria-label="Next image">▶</button>
-        <button class="close" type="button" id="lbClose">Close</button>
-      </div>
-    </div>
-
-<img class="lightbox-img" id="lbImg" alt="">
-<div class="lightbox-thumbs" id="lbThumbs" aria-label="More angles"></div>
-<div class="lightbox-meta" id="lbMeta"></div>
-
-  </div>
+              images/dragonvikingbag/dragonvikingbagpreassemble.jpg" type="button">
+<img src="images/dragonvikingbag/dragonvikingbagcomplete1.jpg"/>
+<div class="cap"><h3>Dragon Viking Bag — 3-4 oz veg-tan</h3></div>
+</button>
+<button class="thumb" data-caption="Viking War belt — 6-8 oz veg-tan with a 8 oz lativa" data-images="images/vikingwarbelt/carvedwarbelt1.jpg, images/vikingwarbelt/carvedwarbelt2.jpg, images/vikingwarbelt/completedwarbelt.jpg" type="button">
+<img src="images/vikingwarbelt/completedwarbelt.jpg"/>
+<div class="cap"><h3>Viking War belt — 6-8 oz veg-tan with a 8 oz lativa</h3></div>
+</button>
+<button class="thumb" data-caption="First Wallet — various leather" data-images="images/firstproject/firstwallet1.jpg,images/firstproject/firstwallet2.jpg,images/firstproject/firstwallet3.jpg" type="button">
+<img src="images/firstproject/firstwallet1.jpg"/>
+<div class="cap">
+<h3>First project/wallet — various leather</h3>
 </div>
-
- <script>
+</button>
+</div>
+</section>
+</main>
+</div>
+<div aria-hidden="true" class="lightbox" id="lightbox">
+<div aria-label="Image viewer" aria-modal="true" class="lightbox-card" role="dialog">
+<div class="lightbox-top">
+<div class="lightbox-title">
+        image preview <span id="lbCount" style="opacity:.7; margin-left:10px;"></span>
+</div>
+<div style="display:flex; gap:10px; align-items:center;">
+<button aria-label="Previous image" class="close" id="lbPrev" type="button">◀</button>
+<button aria-label="Next image" class="close" id="lbNext" type="button">▶</button>
+<button class="close" id="lbClose" type="button">Close</button>
+</div>
+</div>
+<img alt="" class="lightbox-img" id="lbImg"/>
+<div aria-label="More angles" class="lightbox-thumbs" id="lbThumbs"></div>
+<div class="lightbox-meta" id="lbMeta"></div>
+</div>
+</div>
+<script>
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lbImg');
   const lbMeta = document.getElementById('lbMeta');
@@ -494,5 +282,4 @@ $$$ worth of mistakes • carving progress • occasional success
     if (e.key === "ArrowLeft") prevAngle();
   });
 </script>
-</body>
-</html>
+</body></html>

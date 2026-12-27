@@ -1,13 +1,13 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Programming | Projects</title>
-  <meta name="description" content="A showcase of games and programs I've built." />
-  <link rel="stylesheet" href="style.css" />
-  
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Programming | Joshua Warren</title>
+<meta content="A small development lab of games, prototypes and experiments by Joshua Warren." name="description"/>
+<link href="style.css" rel="stylesheet"/>
+<style>
     :root{
       --bg: #0b1220;
       --panel: rgba(255,255,255,0.06);
@@ -397,68 +397,88 @@
       header{ flex-direction: column; align-items:flex-start; }
       nav{ justify-content:flex-start; }
     }
-  </style>
-</head>
+  
+/* Keep all seven nav buttons on one line on desktop. */
+@media(min-width:1061px){
+  header .brand{flex:0 1 295px;min-width:0;}
+  header nav{flex:1 1 auto;min-width:0;display:flex;justify-content:flex-end;align-items:center;flex-wrap:nowrap;gap:6px;}
+  header nav .navlink{flex:0 0 auto;white-space:nowrap;padding:9px 9px;font-size:12px;letter-spacing:0;}
+  header .brand h1{font-size:25px;}
+  header .brand .sub{font-size:12px;}
+}
+@media(max-width:1060px){
+  header{flex-direction:column;align-items:flex-start;}
+  header nav{justify-content:flex-start;flex-wrap:wrap;gap:8px;}
+  header nav .navlink{white-space:nowrap;font-size:12px;padding:9px 10px;}
+}
+</style>
+<style>
+/* Programming / Build Lab: page-scoped look. Shared site navigation stays intact. */
+body{background: radial-gradient(900px 550px at 82% 4%,rgba(116,93,236,.15),transparent 67%),radial-gradient(800px 500px at 8% 34%,rgba(24,174,198,.085),transparent 65%),linear-gradient(180deg,#070c19,#0b1220 70%);}
+.lab-hero{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:30px;margin-top:22px;padding:48px 40px;border:1px solid rgba(145,140,235,.21);border-radius:24px;background:radial-gradient(580px 380px at 18% 15%,rgba(125,99,244,.11),transparent 74%),linear-gradient(135deg,rgba(27,36,67,.94),rgba(13,23,43,.86));position:relative;overflow:hidden;box-shadow:0 28px 80px rgba(0,0,0,.32)}
+.lab-hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;background-image:linear-gradient(rgba(170,183,224,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(170,183,224,.055) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,transparent,#000 48%,#000)}
+.lab-hero-copy,.lab-console{position:relative;z-index:1}.lab-eyebrow,.small-kicker{color:#aaa0ff;font:700 11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.15em}.live-light{display:inline-block;width:7px;height:7px;border-radius:50%;background:#55e5c8;box-shadow:0 0 13px #55e5c89c;margin-right:8px}.lab-slash{padding:0 6px;color:#5f6d8a}
+.lab-hero h2{font-size:clamp(34px,4.3vw,56px);line-height:1.09;letter-spacing:-.055em;margin:22px 0 18px;font-weight:800}.lab-hero h2 span{color:#b9abff}.lab-lede{color:#aebbd0;line-height:1.72;max-width:51ch;font-size:15px}.lab-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.lab-pills span{padding:8px 11px;border:1px solid rgba(176,166,255,.2);border-radius:7px;background:rgba(157,144,255,.075);color:#c9c3ff;font:700 10px/1 ui-monospace,Consolas,monospace;letter-spacing:.08em}
+.lab-console{border:1px solid rgba(174,164,255,.26);background:#090f20;border-radius:15px;overflow:hidden;transform:rotate(1deg);box-shadow:0 28px 60px rgba(0,0,0,.5)}.lab-console-top{display:flex;align-items:center;gap:10px;padding:13px 16px;background:#151c34;border-bottom:1px solid rgba(255,255,255,.075);color:#8592b2;font:11px ui-monospace,Consolas,monospace}.lab-console-dots{display:flex;gap:5px}.lab-console-dots i{width:8px;height:8px;border-radius:50%;background:#f18b99}.lab-console-dots i:nth-child(2){background:#f6c467}.lab-console-dots i:nth-child(3){background:#72d9b0}.lab-top-check{margin-left:auto;color:#71dfb7;letter-spacing:.08em}.lab-console-body{font:12px/2 ui-monospace,Consolas,monospace;padding:22px 22px 24px;color:#d8def2;white-space:nowrap}.console-comment{color:#65738d;margin-bottom:12px}.console-purple{color:#b49aff}.console-indent{padding-left:25px}.console-number{color:#8dcaff}.console-green{color:#62dfbf}.console-string{color:#f4bc86}.console-output{margin-top:19px;padding-top:13px;border-top:1px dashed rgba(255,255,255,.09);color:#a7b8d9}.console-output span:first-child{color:#4de0bc}.console-cursor{color:#c6b7ff;animation:blink 1s steps(1) infinite}.lab-console-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.07);padding:11px 17px;background:#111a30;font:10px ui-monospace,Consolas,monospace;color:#667594;letter-spacing:.1em}.lab-console-foot strong{color:#69dcb7;font-weight:700}@keyframes blink{50%{opacity:0}}
+.work-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:48px 0 22px}.work-heading h2{font-size:clamp(28px,3.8vw,42px);line-height:1.2;margin:7px 0 8px;letter-spacing:-.04em}.ghost-arrow{font-size:23px;color:#aa9cf7}.work-heading p{color:#93a3bc;font-size:14px;line-height:1.6;margin:0}.work-counter{font-size:42px;color:#ddd9ff;font-weight:800;white-space:nowrap;letter-spacing:-.05em}.work-counter span{display:block;text-align:right;color:#8491ad;font:10px ui-monospace,Consolas,monospace;letter-spacing:.16em}
+.grid{gap:20px}.card{border-color:rgba(157,161,210,.19);background:linear-gradient(180deg,rgba(35,44,70,.62),rgba(16,23,40,.82));border-radius:18px}.card:hover,.card:focus-visible{outline:none;border-color:#9c8cff;box-shadow:0 0 0 2px rgba(156,140,255,.15),0 18px 48px rgba(0,0,0,.34)}.thumb{aspect-ratio:16/8.5;overflow:hidden;background:radial-gradient(circle at 55% 44%,rgba(140,102,242,.15),#070d1d)}.thumb:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 60%,rgba(5,10,24,.44))}.thumb video{transition:transform .4s ease}.card:hover .thumb video{transform:scale(1.035)}.play-badge{z-index:2;font:700 10px ui-monospace,Consolas,monospace;letter-spacing:.12em;border-radius:7px;background:#1a1b3cdd;border-color:#b0a2fb66}.content{padding:22px}.meta{gap:7px}.tag{padding:6px 8px;font-size:10px;color:#b8b2ff;border-color:rgba(164,154,255,.22);background:rgba(150,135,255,.08);border-radius:6px;letter-spacing:.045em}.content h3{font-size:23px;letter-spacing:-.025em;margin:15px 0 10px}.content p{font-size:13.5px;line-height:1.7;color:#a7b4ca}.card-foot{border-top:1px solid rgba(255,255,255,.1);padding-top:15px;margin-top:15px;color:#b9afff;font:700 11px ui-monospace,Consolas,monospace;letter-spacing:.06em}
+.lab-quote{margin-top:20px;display:flex;align-items:center;gap:17px;border:1px solid rgba(166,157,255,.16);background:rgba(141,127,244,.04);border-radius:14px;padding:16px 20px}.quote-mark{color:#ad9cff;font:800 27px ui-monospace,Consolas,monospace}.lab-quote p{flex:1;margin:0;color:#c0c9d8;font-size:13px;line-height:1.6}.quote-stamp{font:10px ui-monospace,Consolas,monospace;color:#7f8ca6;white-space:nowrap;letter-spacing:.08em}
+.lab-next{margin-top:60px;border-top:1px solid rgba(255,255,255,.1);padding-top:28px}.next-layout{display:grid;grid-template-columns:1fr 1fr;gap:38px;margin-top:8px;align-items:start}.next-layout h2{font-size:32px;letter-spacing:-.045em;margin:12px 0}.blink-dot{color:#bcaaff}.next-layout p{color:#a5b4cb;font-size:14px;line-height:1.75}.next-list{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.025);padding:6px 17px;border-radius:14px}.next-list>div{padding:15px 0;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.09);font-size:12px;color:#bac6d9}.next-list>div:last-child{border:0}.next-list span{color:#ab9af9;font:12px ui-monospace,Consolas,monospace}.next-list b{margin-left:auto;color:#8b97af;font:9px ui-monospace,Consolas,monospace;white-space:nowrap}
+@media(max-width:850px){.lab-hero{grid-template-columns:1fr;padding:32px 25px}.lab-console{transform:none}.next-layout{grid-template-columns:1fr;gap:12px}.quote-stamp{display:none}.work-heading{align-items:start}}@media(max-width:560px){.lab-console-body{font-size:10px;padding:16px;white-space:normal}.lab-hero h2{font-size:36px}.work-counter{font-size:30px}.content{padding:17px}.lab-quote{align-items:flex-start}.lab-hero{padding:25px 19px}}
+@media(prefers-reduced-motion:reduce){.console-cursor{animation:none}.card,.thumb video{transition:none}}
 
+/* Consistent site navigation: match LEATHERCRAFT's button dimensions. */
+header nav { gap: 10px; flex-wrap: wrap; }
+header nav .navlink { padding: 10px 12px; font-size: 14px; letter-spacing: normal; white-space: nowrap; }
+@media (max-width: 860px) { header nav { justify-content: flex-start; } }
+</style></head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <h1>Programming</h1>
-        <div class="sub">Games and programs I've built — short demos, playable previews, and notes on what I learned along the way.</div>
-      </div>
-
-      <nav aria-label="Site">
-        <!-- Update these to match your site pages -->
-        <a class="navlink" href="index.html">Home</a>
-        <a class="navlink active" href="programming.html">Programming</a>
-        <a class="navlink" href="leathercraft.html">Leathercraft</a>
-        <a class="navlink" href="https://www.linkedin.com/in/joshbwarren/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="navlink" href="https://drive.google.com/file/d/1V4JeI61vq5MIqZbWX5obp0vb2GxOid22/view" target="_blank" rel="noopener">Resume</a>
-        <a class="navlink" href="mailto:warrenjb86@live.com">Email</a>
-      </nav>
-    </header>
-
-    <div class="hero">
-      <pre class="terminal" aria-label="Intro terminal">
-<span class="prompt">user@portfolio</span>:<span class="path">~/projects</span>$ cat journey.txt
-<span class="dim">I started building things because I wanted ideas to be real.</span>
-<span class="dim">Sometimes it was a game mechanic I couldn't stop thinking about.</span>
-<span class="dim">Sometimes it was a tool I wished existed.</span>
-
-<span class="prompt">user@portfolio</span>:<span class="path">~/projects</span>$ ./status --latest
-<span class="ok">OK</span><span class="dim">: Two demos deployed. More incoming. Always iterating.</span>
-      </pre>
-    </div>
-
-    <section>
-      <div class="section-title">
-        <h2>Projects</h2>
-        <div class="hint">Click a project to open a bigger playable demo.</div>
-      </div>
-
-      <div class="grid">
-        <!-- PROJECT 1 -->
-        <article class="card"
-          data-title="Project: Space Invaders"
-          data-sub="Build: v0.1 • Stack: HTML/CSS/JS (example)"
-          data-video="videos/Space Invaders.mp4">
-          <div class="thumb">
-            <!-- Small preview video (muted, loop). Replace src. -->
-            <video muted autoplay loop playsinline preload="metadata">
-              <source src="videos/Space Invaders.mp4" type="video/mp4" />
-            </video>
-            <div class="play-badge"><span class="dot"></span> Click to play</div>
-          </div>
-
-          <div class="content">
-            <div class="meta">
-              <span class="tag">GAME</span>
-              <span class="tag">LASERS • ALIENS • PANIC</span>
-              <span class="tag">SEC: orbital threat mitigation</span>
-            </div>
-            <h3>👾👾 Space Invaders 👾👾</h3>
-            <p>
+<div class="wrap">
+<header>
+<div class="brand">
+<h1>PROGRAMMING</h1>
+<div class="sub">Games, experiments, and the occasional lesson in why the build worked yesterday.</div>
+</div>
+<nav aria-label="Site">
+<!-- Update these to match your site pages -->
+<a class="navlink" href="index.html">HOME</a>
+<a class="navlink active" href="programming.html">PROGRAMMING</a>
+<a class="navlink" href="leathercraft.html">LEATHERCRAFT</a>
+<a class="navlink" href="projects.html">PROJECTS</a>
+<a class="navlink" href="https://www.linkedin.com/in/joshbwarren/" rel="noopener" target="_blank">LINKEDIN</a>
+<a class="navlink" href="https://drive.google.com/file/d/1v5Tr-9RdTarRwIGmX9Oa_6l80rXzT_-g/view?usp=sharing" rel="noopener" target="_blank">RESUME</a>
+<a class="navlink" href="mailto:warrenjb86@live.com">EMAIL</a>
+</nav>
+</header>
+<div aria-labelledby="lab-title" class="lab-hero">
+<div class="lab-hero-copy">
+<div class="lab-eyebrow"><span class="live-light"></span> AFTER HOURS / THE BUILD LAB <span class="lab-slash">//</span> 001</div>
+<h2 id="lab-title">Make something.<br/><span>Break something.</span><br/>Learn something.</h2>
+<p class="lab-lede">Programming is where curiosity gets a keyboard. Sometimes it turns into a working game. Sometimes it turns into a very educational error message.</p>
+<div class="lab-pills"><span>GAMES</span><span>EXPERIMENTS</span><span>ITERATION</span></div>
+</div>
+<div aria-label="Development lab status" class="lab-console">
+<div class="lab-console-top"><div class="lab-console-dots"><i></i><i></i><i></i></div><span>build-status.log</span><span class="lab-top-check">● LIVE</span></div>
+<div class="lab-console-body"><div class="console-comment">// Personal projects, production-grade curiosity</div><div><span class="console-purple">const</span> status = {</div><div class="console-indent">prototypes: <span class="console-number">2</span>,</div><div class="console-indent">curiosity: <span class="console-green">true</span>,</div><div class="console-indent">bugs: <span class="console-string">"working on it"</span></div><div>};</div><div class="console-output"><span>➜</span> deploy creativity<span class="console-cursor">_</span></div></div>
+<div class="lab-console-foot"><span>BUILD MODE</span><strong>ACTIVE</strong></div>
+</div>
+</div>
+<section>
+<div class="work-heading"><div><div class="small-kicker">01 / INTERACTIVE EXPERIMENTS</div><h2>THE ARCADE <span class="ghost-arrow">↗</span></h2><p>Little ideas that made it out of the editor and into the world. Select a project to watch the demo.</p></div><div class="work-counter">02 <span>BUILDS</span></div></div>
+<div class="grid">
+<!-- PROJECT 1 -->
+<article aria-label="Play video demo: Space Invaders" class="card" data-sub="Game prototype • Video demo" data-title="Space Invaders" data-video="videos/Space Invaders.mp4" role="button" tabindex="0">
+<div class="thumb">
+<!-- Small preview video (muted, loop). Replace src. -->
+<video autoplay="" loop="" muted="" playsinline="" preload="metadata">
+<source src="videos/Space Invaders.mp4" type="video/mp4"/>
+</video>
+<div class="play-badge">▶  WATCH DEMO</div>
+</div>
+<div class="content">
+<div class="meta"><span class="tag">01 / GAME</span><span class="tag">ARCADE</span><span class="tag">SPACE INVADERS</span></div>
+<h3>SPACE INVADERS</h3>
+<p>
               This game is a classic arcade-style shooter where the player defends against waves of descending enemies. The enemies 
               move downward and fire projectiles toward the player, while the player can move horizontally and shoot upward to 
               destroy them. The player begins with three lives, which are tracked by a visible life counter, and can earn an additional 
@@ -466,34 +486,20 @@
               encouraging careful aim and quick reactions. The game ends when all enemies have been defeated, the player loses all remaining lives, or 
               the enemies successfully reach the bottom of the screen.
             </p>
-            <div class="actions">
-              <!-- Optional links -->
-              <a class="btn primary" href="#" onclick="event.preventDefault();">View code (coming soon)</a>
-              <a class="btn" href="#" onclick="event.preventDefault();">Write-up (coming soon)</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- PROJECT 2 -->
-        <article class="card"
-          data-title="Tool: [Your Program Name]"
-          data-sub="Build: v0.2 • Focus: utility + reliability"
-          data-video="videos/UnityBlocksGame.mp4">
-          <div class="thumb">
-            <video muted autoplay loop playsinline preload="metadata">
-              <source src="videos/UnityBlocksGame.mp4" type="video/mp4" />
-            </video>
-            <div class="play-badge"><span class="dot"></span> Click to play</div>
-          </div>
-
-          <div class="content">
-            <div class="meta">
-              <span class="tag">PROGRAM</span>
-              <span class="tag">RED • BLOCK • CHAOS</span>
-              <span class="tag">SEC: user input is suspicious</span>
-            </div>
-            <h3>🟥🟥 The Red Block 🟥🟥</h3>
-            <p>
+<div class="card-foot">VIEW PROJECT DEMO  ↗</div></div>
+</article>
+<!-- PROJECT 2 -->
+<article aria-label="Play video demo: The Red Block" class="card" data-sub="Unity game • Video demo" data-title="The Red Block" data-video="videos/UnityBlocksGame.mp4" role="button" tabindex="0">
+<div class="thumb">
+<video autoplay="" loop="" muted="" playsinline="" preload="metadata">
+<source src="videos/UnityBlocksGame.mp4" type="video/mp4"/>
+</video>
+<div class="play-badge">▶  WATCH DEMO</div>
+</div>
+<div class="content">
+<div class="meta"><span class="tag">02 / GAME</span><span class="tag">UNITY</span><span class="tag">THE RED BLOCK</span></div>
+<h3>THE RED BLOCK</h3>
+<p>
               The Red Block is a simple Unity-based game focused on movement, timing, and survival. Players control 
               a fast-moving red block that continuously travels forward while obstacles appear in its path. Using the arrow 
               keys, the goal is to dodge incoming hazards and stay alive as long as possible. The project was built to explore 
@@ -501,56 +507,33 @@
               positioning, and responsive controls.
 
             </p>
-            <div class="actions">
-              <a class="btn primary" href="#" onclick="event.preventDefault();">View code (coming soon)</a>
-              <a class="btn" href="#" onclick="event.preventDefault();">Write-up (coming soon)</a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-<div class="note">
-  <strong>Security mindset:</strong> input validation, safe defaults, and no silent failures.
-  Assume every input is hostile… including the ones I typed myself.
+<div class="card-foot">VIEW PROJECT DEMO  ↗</div></div>
+</article>
 </div>
-    </section>
-
-    <section>
-      <div class="section-title">
-        <h2>What’s Next</h2>
-        <div class="hint">Planned additions</div>
-      </div>
-
-<div class="note">
-  • Add GitHub links so people can confirm I didn’t hallucinate these projects<br/>
-  • Add a “Threat Model / Lessons Learned” section (aka: how I broke it, fixed it, and learned humility)<br/>
-  • Add a filter bar: <span class="tag">GAME</span> <span class="tag">PROGRAM</span> <span class="tag">SECURITY</span> (so you can sort by chaos)
+<div class="lab-quote"><span class="quote-mark">//</span><p>Security mindset: distrust the input, test the assumptions, and remember the most dangerous user is probably me.</p><span class="quote-stamp">LESSONS FROM THE LAB</span></div>
+</section>
+<section class="lab-next"><div class="small-kicker">02 / NEXT ITERATION</div><div class="next-layout"><div><h2>Still compiling<span class="blink-dot">.</span></h2><p>This is a growing collection, not a finished product. More projects, write-ups, and code will land here as they earn the right to be called “done.”</p></div><div class="next-list"><div><span>01</span> GitHub repos &amp; build notes <b>QUEUED</b></div><div><span>02</span> What broke / what I learned <b>QUEUED</b></div><div><span>03</span> More small, slightly chaotic builds <b>IN PROGRESS</b></div></div></div></section>
+<footer>
+<div>© <span id="year"></span> • Built with HTML/CSS</div>
+<div class="dim">Tip: every <code>“prototype”</code> becomes a production problem eventually.</div>
+</footer>
 </div>
-    </section>
-
-    <footer>
-      <div>© <span id="year"></span> • Built with HTML/CSS</div>
-      <div class="dim">Tip: every <code>“prototype”</code> becomes a production problem eventually.</div>
-    </footer>
-  </div>
-
-  <!-- Modal -->
-  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-label="Project video player">
-    <div class="modal-card" role="document">
-      <div class="modal-top">
-        <div class="modal-title">
-          <strong id="modalTitle">Project</strong>
-          <span id="modalSub">Build details</span>
-        </div>
-        <button class="close" id="closeBtn" aria-label="Close">Close ✕</button>
-      </div>
-      <div class="modal-video">
-        <video id="modalVideo" controls playsinline></video>
-      </div>
-    </div>
-  </div>
-
-  <script>
+<!-- Modal -->
+<div aria-hidden="true" aria-label="Project video player" class="modal" id="modal" role="dialog">
+<div class="modal-card" role="document">
+<div class="modal-top">
+<div class="modal-title">
+<strong id="modalTitle">Project</strong>
+<span id="modalSub">Build details</span>
+</div>
+<button aria-label="Close" class="close" id="closeBtn">Close ✕</button>
+</div>
+<div class="modal-video">
+<video controls="" id="modalVideo" playsinline=""></video>
+</div>
+</div>
+</div>
+<script>
     // Basic modal logic (safe, minimal, no external deps)
     const modal = document.getElementById('modal');
     const modalTitle = document.getElementById('modalTitle');
@@ -583,6 +566,9 @@
           sub: card.getAttribute('data-sub'),
           video: card.getAttribute('data-video')
         });
+      });
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); card.click(); }
       });
     });
 
