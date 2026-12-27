@@ -1,17 +1,16 @@
 <!-- projects.html -->
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Projects | Your Name</title>
-  <meta name="description" content="A curated archive of past projects: builds, experiments, and case studies." />
-
-  <!-- Use the SAME shared stylesheet your other pages use -->
-  <link rel="stylesheet" href="style.css" />
-
-  <!-- Page-only extras (kept consistent with the leathercraft/programming vibe) -->
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Projects | Joshua Warren</title>
+<meta content="Selected cybersecurity, technology, operations, and program management projects led or supported by Joshua Warren." name="description"/>
+<!-- Use the SAME shared stylesheet your other pages use -->
+<link href="style.css" rel="stylesheet"/>
+<!-- Page-only extras (kept consistent with the leathercraft/programming vibe) -->
+<style>
     /* Background / atmosphere (subtle cyber grid) */
     .bg-grid{
       position: fixed;
@@ -257,259 +256,151 @@
       opacity: .85;
       font-size: 14px;
     }
-  </style>
+  
+/* Portfolio migration refinements */
+.meta-left h3{margin:0 0 5px;line-height:1.3}
+.role-line{font-size:12px;letter-spacing:.04em;color:#9cc9fa;margin-bottom:10px!important;font-weight:650}
+.case-study{margin-top:18px}
+.case-study summary{color:rgba(255,255,255,.95);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.case-study[open] summary{color:#93c5fd}
+.case-content{margin-top:14px;border-top:1px solid rgba(255,255,255,.09);padding-top:10px}
+.case-block{margin:0 0 14px}
+.case-block h4{margin:0 0 5px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#77d7c2}
+.case-block p{font-size:13px;line-height:1.65}
+.card{min-width:0}
+.meta-left .small{white-space:normal;overflow:visible}
+@media(max-width:900px){.grid>.col-4,.grid>.col-6{grid-column:span 12}}
+
+/* Featured outreach card */
+.outreach-card{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);gap:24px;align-items:center;padding:26px;background:linear-gradient(115deg,rgba(96,165,250,.12),rgba(17,24,39,.62) 58%,rgba(52,211,153,.08));border-color:rgba(96,165,250,.30)}
+.outreach-label{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.12em;font-weight:750;color:#a1e4d6}
+.status-dot{height:8px;width:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.12)}
+.outreach-card h3{font-size:clamp(22px,2.9vw,31px);line-height:1.19;letter-spacing:-.025em;margin:14px 0}
+.outreach-card .outreach-copy > p{color:rgba(255,255,255,.79);line-height:1.7;max-width:60ch}
+.outreach-actions{display:flex;flex-wrap:wrap;gap:10px;margin:23px 0 0}
+.outreach-actions .btn{padding:12px 15px;font-weight:650}
+.outreach-primary{background:rgba(96,165,250,.20);border-color:rgba(96,165,250,.55)}
+.outreach-primary:hover{background:rgba(96,165,250,.30)}
+.outreach-card .outreach-footnote{font-size:12px;opacity:.7;margin-top:12px}
+.outreach-terminal{min-width:0;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(2,9,18,.65);box-shadow:0 18px 40px rgba(0,0,0,.2);overflow:hidden}
+.outreach-terminal-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:rgba(255,255,255,.045);border-bottom:1px solid rgba(255,255,255,.1)}
+.outreach-terminal-bar i{display:block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25)}
+.outreach-terminal-bar span{margin-left:7px;font:11px ui-monospace,Consolas,monospace;color:rgba(255,255,255,.55)}
+.outreach-terminal-body{padding:17px 14px;font:12px/2 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:rgba(255,255,255,.83)}
+.outreach-terminal-body b{color:#34d399}
+.outreach-alert{color:#f6bb71}
+.outreach-success{color:#75dec1}
+.cursor{color:#60a5fa}
+@media(max-width:760px){.outreach-card{grid-template-columns:1fr;padding:20px}.outreach-terminal{max-width:100%}}
+</style>
 </head>
-
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
+<div aria-hidden="true" class="bg-grid"></div>
+<!-- Header / Nav (match your other pages) -->
+<header class="wrap" style="padding:18px 18px 0;">
+<nav style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
+<a aria-label="Home" class="btn" href="index.html">
+<!-- Keep it simple; your style.css likely handles typography -->
+<span style="font-weight:800;letter-spacing:.06em;">JOSHUA WARREN</span>
+</a>
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+<a class="btn" href="leathercraft.html">Leathercraft</a>
+<a class="btn" href="programming.html">Programming</a>
+<a aria-current="page" class="btn" href="projects.html">Projects</a>
+<!-- Add/remove links as needed -->
+</div>
+</nav>
+</header>
+<!-- Hero -->
+<main class="wrap">
+<section class="hero">
+<h1>Projects</h1>
+<p class="muted">Selected projects across cybersecurity, enterprise operations, technical delivery, and community programs. Explore the challenge, my contribution, and the result.</p>
+<div aria-label="Quick tags" class="tags">
+<span class="pill">Case Studies</span>
+<span class="pill">Builds</span>
+<span class="pill">Automation</span>
+<span class="pill">Security</span>
+</div>
+</section>
+<!-- Featured -->
+<section class="section">
+<div class="section-title">
+<h2>Featured</h2>
+<span class="muted">Let’s work together</span>
+</div>
+<div class="grid"><article class="card col-12 outreach-card">
+<div class="outreach-copy">
+<span class="outreach-label"><span aria-hidden="true" class="status-dot"></span> AVAILABLE FOR CONVERSATION</span>
+<h3>Is your program running on spreadsheets, tribal knowledge, and sheer optimism?</h3>
+<p>That’s a pretty impressive attack surface. I help turn complex programs, unclear ownership, and status-report chaos into something a little more predictable. Preferably <em>before</em> it becomes an incident report.</p>
+<div class="outreach-actions">
+<a class="btn outreach-primary" href="mailto:warrenjb86@live.com?subject=Let's%20talk%20program%20management">Open a secure channel <span aria-hidden="true">↗</span></a>
+<a class="btn" href="https://www.linkedin.com/in/joshbwarren/" rel="noopener noreferrer" target="_blank">Connect on LinkedIn</a>
+</div>
+<p class="outreach-footnote">No pen test required. Just say hello.</p>
+</div>
+<div aria-hidden="true" class="outreach-terminal">
+<div class="outreach-terminal-bar"><i></i><i></i><i></i><span>program-health.sh</span></div>
+<div class="outreach-terminal-body"><div><b>$</b> ./check-program-health</div><div class="outreach-alert">[WARN] stakeholder_alignment: DEGRADED</div><div class="outreach-alert">[WARN] reporting_visibility: LOW</div><div class="outreach-alert">[WARN] scope_creep: DETECTED</div><div class="outreach-success">[OK] escalation_path: JOSHUA_WARREN</div><div><b>$</b> <span class="cursor">_</span></div></div>
+</div>
+</article></div>
+</section>
+<!-- Archive -->
+<section class="section">
+<div class="section-title">
+<h2>Project archive</h2>
+<span class="muted">8 projects · 8 case studies</span>
+</div>
+<div class="grid"><article class="card col-6" id="CKEmployeeWebsiteModal">
+<div class="meta-row"><div class="meta-left"><h3>Computing Kids Employee Website</h3><div class="small">Jul 2018 · Computing Kids</div></div></div>
+<p class="role-line">Project lead</p><p>Led a redesign of an employee website to make teaching schedules, school information, and administrative tasks easier to access.</p>
+<div class="tags"><span class="pill">UX</span><span class="pill">Azure DevOps</span><span class="pill">Process Improvement</span></div>
+<details class="case-study"><summary>Read case study <span aria-hidden="true">↗</span></summary><div class="case-content"><div class="case-block"><h4>Signal / Challenge</h4><p>Teachers largely avoided the bulky site except for timesheets, while administrators struggled with confusing navigation and excess information.</p></div><div class="case-block"><h4>Response / My Contribution</h4><p>Interviewed users, designed timed baseline UX tasks, defined epics and user stories in Azure DevOps, and helped reshape teacher and administrator workflows.</p></div><div class="case-block"><h4>Outcome</h4><p>Post-project user testing showed substantially faster completion of the same tasks; the source does not provide a numeric improvement.</p></div><div class="case-block"><h4>Lesson</h4><p>Establish baseline usability measures before redesigning workflows and retest the same tasks afterward.</p></div></div></details>
+</article><article class="card col-6" id="BCTrainingProgramModal">
+<div class="meta-row"><div class="meta-left"><h3>Calibration Technician Training Program</h3><div class="small">Jan 2013 (as listed in original) · BC Group International</div></div></div>
+<p class="role-line">Initiator and training author</p><p>Created a structured training guide for new onsite calibration technicians, covering biomedical equipment and administrative procedures.</p>
+<div class="tags"><span class="pill">Training</span><span class="pill">SOPs</span><span class="pill">Operational Excellence</span></div>
+<details class="case-study"><summary>Read case study <span aria-hidden="true">↗</span></summary><div class="case-content"><div class="case-block"><h4>Signal / Challenge</h4><p>New technicians lacked a formal onboarding program or clear training materials before traveling to hospital sites.</p></div><div class="case-block"><h4>Response / My Contribution</h4><p>Documented technical procedures, equipment notes, administrative software workflows, and a recommended training progression.</p></div><div class="case-block"><h4>Outcome</h4><p>In the reported comparison, time to independent field readiness fell from six months to three months — a 50% reduction.</p></div><div class="case-block"><h4>Lesson</h4><p>Capture operational knowledge in usable instructions so new hires can learn independently and consistently.</p></div></div></details>
+</article><article class="card col-6" id="GBSModal">
+<div class="meta-row"><div class="meta-left"><h3>Global Broadcast Service Antenna Replacement</h3><div class="small">Feb 2015 (as listed in original) · United States Navy</div></div></div>
+<p class="role-line">Senior electronics technician</p><p>Helped coordinate replacement and validation of a damaged GBS antenna system aboard USS Enterprise.</p>
+<div class="tags"><span class="pill">Military</span><span class="pill">Technical Leadership</span><span class="pill">Coordination</span></div>
+<details class="case-study"><summary>Read case study <span aria-hidden="true">↗</span></summary><div class="case-content"><div class="case-block"><h4>Signal / Challenge</h4><p>A damaged antenna array could not be repaired at sea and required full replacement.</p></div><div class="case-block"><h4>Response / My Contribution</h4><p>Coordinated with contractors and shore-side crews, secured permissions, supported removal and installation, and led testing with junior sailors.</p></div><div class="case-block"><h4>Outcome</h4><p>The replacement array was installed and tested for correct operation.</p></div><div class="case-block"><h4>Lesson</h4><p>Complex technical restoration depends on coordination between external specialists and the people responsible for operating the system.</p></div></div></details>
+</article><article class="card col-6" id="DelridgeModal">
+<div class="meta-row"><div class="meta-left"><h3>Delridge Community Coding Program</h3><div class="small">Oct – Nov 2018 · Computing Kids</div></div></div>
+<p class="role-line">Program manager and curriculum designer</p><p>Designed and led an eight-week coding and teamwork program for refugee youth ages 10–19.</p>
+<div class="tags"><span class="pill">Education</span><span class="pill">Agile</span><span class="pill">Leadership</span></div>
+<details class="case-study"><summary>Read case study <span aria-hidden="true">↗</span></summary><div class="case-content"><div class="case-block"><h4>Signal / Challenge</h4><p>The program needed a structured, accessible introduction to web development and collaborative project delivery.</p></div><div class="case-block"><h4>Response / My Contribution</h4><p>Built the curriculum, introduced HTML/CSS and Agile concepts, served as product owner for student teams, organized industry exposure, and gathered end-of-program feedback.</p></div><div class="case-block"><h4>Outcome</h4><p>Students worked in teams and presented projects at the end of the eight-week program.</p></div><div class="case-block"><h4>Lesson</h4><p>Combine technical instruction with teamwork, exposure to practitioners, and direct participant feedback.</p></div></div></details>
+</article><article class="card col-6" id="InternshipModal">
+<div class="meta-row"><div class="meta-left"><h3>2019 Computer Science Internship</h3><div class="small">Jun 2019 · Computing Kids / UW Bothell</div></div></div>
+<p class="role-line">Recruitment and program coordination</p><p>Helped coordinate a summer computer science internship in partnership with the University of Washington Bothell.</p>
+<div class="tags"><span class="pill">Recruiting</span><span class="pill">Education</span><span class="pill">Program Design</span></div>
+<details class="case-study"><summary>Read case study <span aria-hidden="true">↗</span></summary><div class="case-content"><div class="case-block"><h4>Signal / Challenge</h4><p>The company needed to match internship candidates to appropriate project work and find an affordable, suitable workspace.</p></div><div class="case-block"><h4>Response / My Contribution</h4><p>Marketed the program, interviewed candidates, helped define objectives and tasks, and researched workspace options against budget and team needs.</p></div><div class="case-block"><h4>Outcome</h4><p>Supported the internship’s recruiting, work planning, and workspace selection; the original site does not quantify placements or completion rates.</p></div><div class="case-block"><h4>Lesson</h4><p>Align candidate skills, planned work, and logistical constraints before launching the program.</p></div></div></details>
+</article><article class="card col-6" id="VRM">
+<div class="meta-row"><div class="meta-left"><h3>Vendor Risk Management Implementation</h3><div class="small">Nov 2021 – Jan 2022 · lululemon</div></div></div>
+<p class="role-line">Business subject-matter expert</p><p>Helped implement a centralized vendor risk workflow in ServiceNow to improve vendor tracking, reassessments, and historical records.</p>
+<div class="tags"><span class="pill">Security</span><span class="pill">GRC</span><span class="pill">ServiceNow</span></div>
+<details class="case-study"><summary>Read case study <span aria-hidden="true">↗</span></summary><div class="case-content"><div class="case-block"><h4>Signal / Challenge</h4><p>Vendor records, reassessment schedules, and historical information were difficult to track consistently; some records lived in spreadsheets.</p></div><div class="case-block"><h4>Response / My Contribution</h4><p>Represented business requirements, addressed implementation questions, worked through stakeholder misalignment and scope changes, and supported status reporting and issue tracking.</p></div><div class="case-block"><h4>Outcome</h4><p>A ServiceNow-based workflow was delivered that addressed several existing pain points, although the final scope fell short of the initially envisioned automated solution.</p></div><div class="case-block"><h4>Lesson</h4><p>Engage all affected risk stakeholders early, document workflows before build, and obtain explicit agreement on scope changes.</p></div></div></details>
+</article><article class="card col-6" id="PathfinderModal">
+<div class="meta-row"><div class="meta-left"><h3>Pathfinder / Project Exodus</h3><div class="small">Aug 2020 – Mar 2021 · Microsoft</div></div></div>
+<p class="role-line">Primary project manager</p><p>Managed the migration of scattered project tracking into Pathfinder, a centralized Power Apps-based portfolio and project management platform.</p>
+<div class="tags"><span class="pill">Portfolio</span><span class="pill">Power Apps</span><span class="pill">Governance</span></div>
+<details class="case-study"><summary>Read case study <span aria-hidden="true">↗</span></summary><div class="case-content"><div class="case-block"><h4>Signal / Challenge</h4><p>Teams tracked initiatives in different tools, making monthly business reviews and leadership status reporting labor-intensive.</p></div><div class="case-block"><h4>Response / My Contribution</h4><p>Built the project plan, gathered and tracked requirements, coordinated testing and stakeholder training, monitored migration, and established support processes and office hours.</p></div><div class="case-block"><h4>Outcome</h4><p>Pathfinder was implemented and integrated into the organization’s rhythm of business, improving access to a shared portfolio view.</p></div><div class="case-block"><h4>Lesson</h4><p>Active sponsorship and clear go-live communication are critical; detailed discovery and self-service documentation improved the rollout.</p></div></div></details>
+</article><article class="card col-6" id="NHOModal">
+<div class="meta-row"><div class="meta-left"><h3>New Hire Orientation Playbook</h3><div class="small">Sep 2019 – Feb 2020 · Amazon</div></div></div>
+<p class="role-line">Sole project manager</p><p>Designed and implemented a central knowledge hub for Amazon’s New Hire Orientation teams to share processes and support a consistent onboarding experience.</p>
+<div class="tags"><span class="pill">SharePoint</span><span class="pill">Operations</span><span class="pill">Knowledge Management</span></div>
+<details class="case-study"><summary>Read case study <span aria-hidden="true">↗</span></summary><div class="case-content"><div class="case-block"><h4>Signal / Challenge</h4><p>Onboarding processes and resources were fragmented across individual team members and locations, leading to outdated content and inconsistent practices.</p></div><div class="case-block"><h4>Response / My Contribution</h4><p>Interviewed stakeholders, validated process information, defined documentation standards, selected SharePoint, and built and organized the repository and local-site information.</p></div><div class="case-block"><h4>Outcome</h4><p>Delivered a centralized NHO information hub; other teams subsequently expressed interest in participating and sharing resources.</p></div><div class="case-block"><h4>Lesson</h4><p>Central knowledge ownership and content standards make operational processes easier to maintain and scale.</p></div></div></details>
+</article></div>
+</section>
+<!-- Notes / CTA -->
 
-  <!-- Header / Nav (match your other pages) -->
-  <header class="wrap" style="padding:18px 18px 0;">
-    <nav style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
-      <a href="index.html" class="btn" aria-label="Home">
-        <!-- Keep it simple; your style.css likely handles typography -->
-        <span style="font-weight:800;letter-spacing:.06em;">YOUR NAME</span>
-      </a>
-
-      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
-        <a class="btn" href="leathercraft.html">Leathercraft</a>
-        <a class="btn" href="programming.html">Programming</a>
-        <a class="btn" href="projects.html" aria-current="page">Projects</a>
-        <!-- Add/remove links as needed -->
-      </div>
-    </nav>
-  </header>
-
-  <!-- Hero -->
-  <main class="wrap">
-    <section class="hero">
-      <h1>Projects</h1>
-      <p class="muted">
-        A curated archive of work I’ve shipped—things I built, improved, or rescued from the void.
-        Think of it like a casefile drawer: outcomes first, details second.
-      </p>
-
-      <div class="tags" aria-label="Quick tags">
-        <span class="pill">Case Studies</span>
-        <span class="pill">Builds</span>
-        <span class="pill">Automation</span>
-        <span class="pill">Security</span>
-      </div>
-    </section>
-
-    <!-- Featured -->
-    <section class="section">
-      <div class="section-title">
-        <h2>Featured</h2>
-        <span class="muted">3 highlights</span>
-      </div>
-
-      <div class="grid">
-        <!-- FEATURED 1 -->
-        <article class="card col-4">
-          <div class="meta-row">
-            <div class="meta-left">
-              <h3 style="margin:0;">Project Title One</h3>
-              <div class="small">2026 · Program / Client · Role</div>
-            </div>
-            <div class="meta-right">
-              <a class="btn" href="#" title="Link to repo or live demo">Demo</a>
-            </div>
-          </div>
-
-          <p>
-            One-liner outcome. Example: “Reduced proposal turnaround time by 32% by redesigning intake + automating status reporting.”
-          </p>
-
-          <div class="tags">
-            <span class="pill">KPI</span>
-            <span class="pill">Automation</span>
-            <span class="pill">Dashboards</span>
-          </div>
-
-          <details>
-            <summary>Case notes</summary>
-            <p><strong>Problem:</strong> What was broken / slow / risky?</p>
-            <p><strong>Approach:</strong> What you did (tools, process, constraints).</p>
-            <p><strong>Impact:</strong> Metrics, time saved, quality improvements.</p>
-          </details>
-        </article>
-
-        <!-- FEATURED 2 -->
-        <article class="card col-4">
-          <div class="meta-row">
-            <div class="meta-left">
-              <h3 style="margin:0;">Project Title Two</h3>
-              <div class="small">2025 · Internal Tooling · Builder</div>
-            </div>
-            <div class="meta-right">
-              <a class="btn" href="#" title="Link to write-up">Write-up</a>
-            </div>
-          </div>
-
-          <p>
-            One-liner outcome. Example: “Built a lightweight portfolio site with clean navigation, modal galleries, and consistent theming.”
-          </p>
-
-          <div class="tags">
-            <span class="pill">Web</span>
-            <span class="pill">UI</span>
-            <span class="pill">Brand</span>
-          </div>
-
-          <!-- Optional thumbnails (CSS-only enlarge) -->
-          <div class="thumbs" aria-label="Screenshots">
-            <a class="thumb" href="#p2shot1" aria-label="Open screenshot 1">
-              <img src="images/project2-1.jpg" alt="Screenshot 1 (replace)" />
-            </a>
-            <a class="thumb" href="#p2shot2" aria-label="Open screenshot 2">
-              <img src="images/project2-2.jpg" alt="Screenshot 2 (replace)" />
-            </a>
-          </div>
-        </article>
-
-        <!-- FEATURED 3 -->
-        <article class="card col-4">
-          <div class="meta-row">
-            <div class="meta-left">
-              <h3 style="margin:0;">Project Title Three</h3>
-              <div class="small">2024 · Security · Lead</div>
-            </div>
-            <div class="meta-right">
-              <a class="btn" href="#" title="Link to repo">Repo</a>
-            </div>
-          </div>
-
-          <p>
-            One-liner outcome. Example: “Standardized engagement closeout so stakeholders always get deliverables + next actions.”
-          </p>
-
-          <div class="tags">
-            <span class="pill">Process</span>
-            <span class="pill">SLA</span>
-            <span class="pill">Delivery</span>
-          </div>
-
-          <details>
-            <summary>What shipped</summary>
-            <p>• Templates • Checklists • Reporting • Handoff cadence</p>
-          </details>
-        </article>
-      </div>
-    </section>
-
-    <!-- Archive -->
-    <section class="section">
-      <div class="section-title">
-        <h2>Project archive</h2>
-        <span class="muted">Add as many as you want</span>
-      </div>
-
-      <div class="grid">
-        <!-- ARCHIVE ITEM -->
-        <article class="card col-6">
-          <div class="meta-row">
-            <div class="meta-left">
-              <h3 style="margin:0;">Archived Project A</h3>
-              <div class="small">2023 · Category · Role</div>
-            </div>
-            <div class="meta-right">
-              <a class="btn" href="#">Link</a>
-            </div>
-          </div>
-          <p>Short description. Keep it outcome-focused.</p>
-          <div class="tags">
-            <span class="pill">Tag</span>
-            <span class="pill">Tag</span>
-            <span class="pill">Tag</span>
-          </div>
-        </article>
-
-        <article class="card col-6">
-          <div class="meta-row">
-            <div class="meta-left">
-              <h3 style="margin:0;">Archived Project B</h3>
-              <div class="small">2022 · Category · Role</div>
-            </div>
-            <div class="meta-right">
-              <a class="btn" href="#">Link</a>
-            </div>
-          </div>
-          <p>Short description. Keep it clean and skimmable.</p>
-          <div class="tags">
-            <span class="pill">Tag</span>
-            <span class="pill">Tag</span>
-          </div>
-        </article>
-
-        <article class="card col-12">
-          <div class="meta-row">
-            <div class="meta-left">
-              <h3 style="margin:0;">Long-form / Multi-phase Project</h3>
-              <div class="small">2021–2024 · Program · Owner</div>
-            </div>
-            <div class="meta-right">
-              <a class="btn" href="#">Overview</a>
-              <a class="btn" href="#">Artifacts</a>
-            </div>
-          </div>
-          <p>
-            Use the wide card for projects with more context: multi-quarter programs, big migrations, or major initiatives.
-          </p>
-
-          <details>
-            <summary>Timeline + impact</summary>
-            <p><strong>Phase 1:</strong> Discovery / intake cleanup</p>
-            <p><strong>Phase 2:</strong> Automation / dashboards</p>
-            <p><strong>Phase 3:</strong> Governance / closeout</p>
-            <p><strong>Result:</strong> Add your metrics / wins here.</p>
-          </details>
-        </article>
-      </div>
-    </section>
-
-    <!-- Notes / CTA -->
-    <section class="section">
-      <div class="card">
-        <h2 style="margin:0 0 10px;">Want the “security vibe” version?</h2>
-        <p class="muted" style="margin:0;">
-          Keep your blurbs framed like incident reports: <strong>Signal</strong> (problem), <strong>Response</strong> (what you built),
-          <strong>Outcome</strong> (measurable impact). It reads crisp and looks intentional.
-        </p>
-
-        <div class="tags" style="margin-top:14px;">
-          <span class="pill">Signal</span>
-          <span class="pill">Response</span>
-          <span class="pill">Outcome</span>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <div class="muted">© <span id="year">2026</span> Your Name · Built with HTML + CSS</div>
-      <!-- No JS required. If you want dynamic year, add it manually or later. -->
-    </footer>
-  </main>
-
-  <!-- CSS-only lightboxes for Featured #2 thumbnails (replace images + captions) -->
-  <div id="p2shot1" class="lightbox" aria-label="Screenshot 1 overlay">
-    <div class="frame">
-      <img src="images/project2-1.jpg" alt="Project 2 screenshot 1 (replace)" />
-      <div class="cap">
-        <span>Project Title Two — Screenshot 1</span>
-        <a class="x" href="#" aria-label="Close">Close</a>
-      </div>
-    </div>
-  </div>
-
-  <div id="p2shot2" class="lightbox" aria-label="Screenshot 2 overlay">
-    <div class="frame">
-      <img src="images/project2-2.jpg" alt="Project 2 screenshot 2 (replace)" />
-      <div class="cap">
-        <span>Project Title Two — Screenshot 2</span>
-        <a class="x" href="#" aria-label="Close">Close</a>
-      </div>
-    </div>
-  </div>
+<footer>
+<div class="muted">© 2026 Joshua Warren · Portfolio</div>
+<!-- No JS required. If you want dynamic year, add it manually or later. -->
+</footer>
+</main>
+<!-- CSS-only lightboxes for Featured #2 thumbnails (replace images + captions) -->
 </body>
 </html>
